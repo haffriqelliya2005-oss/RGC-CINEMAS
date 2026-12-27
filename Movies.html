@@ -377,6 +377,10 @@
     });
 
     updateMovies();
+    document.querySelectorAll(".movie-poster-link").forEach(link => {
+      const title = link.closest(".movie-tile").querySelector("h2").textContent.trim();
+      link.href = `Cinemas.html?${new URLSearchParams({ movie: title })}`;
+    });
 const stateDialog = document.querySelector("#state-dialog");
 const statePickerButton = document.querySelector("#open-state-picker");
 const rememberState = document.querySelector("#remember-state");

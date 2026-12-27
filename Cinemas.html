@@ -180,6 +180,13 @@
       border-top: 1px solid #3a3a3a;
     }
 
+    .movie-card.is-targeted {
+      padding: 24px;
+      border: 1px solid #ed1c24;
+      border-radius: 8px;
+      scroll-margin-top: 170px;
+    }
+
     .movie-poster {
       display: block;
       width: 100%;
@@ -764,6 +771,7 @@
       const seatGrid = document.querySelector("#seat-grid");
       const seatTotal = document.querySelector("#seat-total");
       const continueButton = document.querySelector("#continue-button");
+      const requestedMovie = new URLSearchParams(location.search).get("movie")?.trim() || "";
 
       let selectedCinema = "";
       let selectedDateOffset = 0;
@@ -938,6 +946,8 @@
         let visibleCount = 0;
 
         movies.forEach((movie, movieIndex) => {
+          if (requestedMovie && movie.title !== requestedMovie) return;
+
           const formatsForCinema =
             cinemaFormats[selectedCinema]?.[movie.title] ?? movie.formats;
 
@@ -1170,6 +1180,13 @@
       }
 
       renderMovies();
+      if (requestedMovie && emptyState.hidden) {
+        const target = movieList.querySelector(".movie-card");
+        target.classList.add("is-targeted");
+        target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
       updateUrl();
     });
   </script>
