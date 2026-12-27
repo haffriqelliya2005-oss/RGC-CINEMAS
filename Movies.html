@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Movies | RGC Cinemas</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image" href="clapperboard.JPG" />
+</head>
+<body data-page="movies">
+  <header class="header movies-header">
+    <a class="logo" href="home.html" aria-label="RGC Cinemas home">RGC</a>
+    <button class="location" id="open-state-picker" type="button">📍 All States/Areas</button>
+
+    <nav class="nav" aria-label="Main navigation">
+      <a class="active" href="movies.html" aria-current="page">Movies</a>
+      <a href="cinemas.html">Cinemas</a>
+      <a href="food-drinks.html">Food &amp; Drinks</a>
+      <a href="events-fun.html">Events &amp; Fun </a>
+      <a href="promotions.html">Promotions</a>
+     <div class="nav-more">
+  <button class="more-trigger" type="button"
+          aria-expanded="false" aria-controls="more-menu">
+    More <span aria-hidden="true">⌄</span>
+  </button>
+
+  <div class="more-menu" id="more-menu" hidden>
+    <a href="support.html">Support</a>
+    <a href="more.html">About Us</a>
+  </div>
+</div>
+    </nav>
+
+    <a class="signin" href="#" id="open-signin">♙ Sign in</a>
+  </header>
+
+  <nav class="format-strip" aria-label="Cinema formats">
+    <button class="format-button active" type="button" data-format="all">All</button>
+    <button class="format-button" type="button" data-format="indulge">INDULGE</button>
+    <button class="format-button" type="button" data-format="coway">INDULGE COWAY BEREX</button>
+    <button class="format-button" type="button" data-format="bed">INDULGE BED CINEMA</button>
+    <button class="format-button" type="button" data-format="imax">IMAX</button>
+    <button class="format-button" type="button" data-format="beanie">BEANIE</button>
+    <button class="format-button" type="button" data-format="junior">JUNIOR</button>
+    <button class="format-button" type="button" data-format="atmos">DOLBY ATMOS</button>
+    <button class="format-button" type="button" data-format="infinity">INFINITY</button>
+    <button class="format-button" type="button" data-format="onyx">ONYX</button>
+  </nav>
+
+  <main class="movies-page">
+    <div class="movies-toolbar">
+      <nav class="movie-category-tabs" aria-label="Movie categories">
+        <button class="category-button active" type="button" data-category="all" aria-pressed="true">All Movies</button>
+        <button class="category-button" type="button" data-category="now" aria-pressed="false">Now Showing</button>
+        <button class="category-button" type="button" data-category="coming" aria-pressed="false">Coming Soon</button>
+        <button class="category-button" type="button" data-category="special" aria-pressed="false">Special</button>
+        <button class="category-button" type="button" data-category="kids" aria-pressed="false">Kids</button>
+        <button class="category-button" type="button" data-category="heroes" aria-pressed="false">Home of Heroes</button>
+        <button class="category-button" type="button" data-category="horror" aria-pressed="false">Halls of Horror</button>
+        <button class="category-button" type="button" data-category="concert" aria-pressed="false">Concerts</button>
+      </nav>
+
+      <label class="movie-sort">
+        <span>Filter by</span>
+        <select id="movie-sort" aria-label="Sort movies">
+          <option value="default">Featured</option>
+          <option value="az">Title A–Z</option>
+          <option value="za">Title Z–A</option>
+        </select>
+      </label>
+    </div>
+
+    <section class="movies-grid" id="movies-grid" aria-label="Movies">
+      <article class="movie-tile" data-category="now heroes" data-format="infinity indulge indulge coway berex indulge bed cinema beanie junior atmos onyx">
+        <a href="food-drinks.html" class="movie-poster-link" aria-label="Book Avengers: Doomsday">
+          <img src="Avengers.JPG" alt="Avengers: Doomsday poster">
+        </a>
+        <h2>Avengers: Doomsday</h2>
+      </article>
+
+      <article class="movie-tile" data-category="now" data-format="imax indulge indulge coway berex indulge bed cinema beanie atmos">
+        <a href="food-drinks.html" class="movie-poster-link" aria-label="Book Dune: Part Three">
+          <img src="Dune.JPG" alt="Dune: Part Three poster">
+        </a>
+        <h2>Dune: Part Three</h2>
+      </article>
+
+      <article class="movie-tile" data-category="now kids" data-format="junior indulge coway berex  indulge bed cinema beanie atmos">
+        <a href="food-drinks.html" class="movie-poster-link" aria-label="Book Jumanji: Open World">
+          <img src="JumanjiMovie.JPG" alt="Jumanji: Open World poster">
+        </a>
+        <h2>Jumanji: Open World</h2>
+      </article>
+
+      <article class="movie-tile" data-category="now" data-format="indulge coway bed beanie">
+        <a href="food-drinks.html" class="movie-poster-link" aria-label="Book King in Hindi">
+          <img src="King.JPG" alt="King poster">
+        </a>
+        <h2>King (Hindi)</h2>
+      </article>
+
+      <article class="movie-tile" data-category="now" data-format="all">
+        <a href="food-drinks.html" class="movie-poster-link" aria-label="Book King in Tamil">
+          <img src="King.JPG" alt="King poster">
+        </a>
+        <h2>King (Tamil)</h2>
+      </article>
+
+      <article class="movie-tile" data-category="now concert" data-format="all">
+        <a href="food-drinks.html" class="movie-poster-link" aria-label="Book TAEYEON concert">
+          <img src="Taeyon.JPG" alt="TAEYEON concert poster">
+        </a>
+        <h2>TAEYEON CONCERT - F.L.Y. in Seoul LIVE VIEWING</h2>
+      </article>
+
+      <article class="movie-tile" data-category="now concert" data-format="all">
+        <a href="food-drinks.html" class="movie-poster-link" aria-label="Book NCT WISH concert">
+          <img src="NCT.JPG" alt="NCT WISH concert poster">
+        </a>
+        <h2>NCT WISH 2nd CONCERT TOUR IN CINEMAS</h2>
+      </article>
+
+      <article class="movie-tile" data-category="now" data-format="all">
+        <a href="food-drinks.html" class="movie-poster-link" aria-label="Book Takluk 2: OP Daulat">
+          <img src="TAKLUK.JPG" alt="Takluk 2: OP Daulat poster">
+        </a>
+        <h2>Takluk 2: OP Daulat</h2>
+      </article>
+
+      <article class="movie-tile" data-category="now special kids" data-format="junior">
+        <a href="food-drinks.html" class="movie-poster-link" aria-label="Book The Angry Birds Movie 3">
+          <img src="ANGRYBIRDMOVIE.jpg" alt="The Angry Birds Movie 3 poster">
+        </a>
+        <h2>The Angry Birds Movie 3</h2>
+      </article>
+
+      <article class="movie-tile" data-category="now special" data-format="all beanie">
+        <a href="food-drinks.html" class="movie-poster-link" aria-label="Book HAK: Tuntut Atau Tunduk">
+          <img src="HAK.JPG" alt="HAK: Tuntut Atau Tunduk poster">
+        </a>
+        <h2>HAK: Tuntut Atau Tunduk</h2>
+      </article>
+
+      <article class="movie-tile" data-category="now special kids" data-format="junior">
+        <a href="food-drinks.html" class="movie-poster-link" aria-label="Book The Angry Birds Movie 3 Malay dubbed">
+          <img src="ANGRYBIRDMOVIE.JPG" alt="The Angry Birds Movie 3 Malay-dubbed poster">
+        </a>
+        <h2>The Angry Birds Movie 3 (MALAY-DUBBED)</h2>
+      </article>
+
+      <article class="movie-tile" data-category="now special horror" data-format=" beanie">
+        <a href="food-drinks.html" class="movie-poster-link" aria-label="Book De4d Echoes">
+          <img src="Deadechoes.JPG" alt="De4d Echoes poster">
+        </a>
+        <h2>De4d Echoes</h2>
+      </article>
+
+      <article class="movie-tile" data-category="now special concert" data-format="all">
+        <a href="food-drinks.html" class="movie-poster-link" aria-label="Book hololive RECORDS MUSIC STAGE 2027">
+          <img src="hololive.JPG" alt="hololive RECORDS MUSIC STAGE 2027 poster">
+        </a>
+        <h2>hololive RECORDS MUSIC STAGE 2027: Live Viewing</h2>
+      </article>
+
+      <article class="movie-tile" data-category="now special" data-format="all">
+        <a href="food-drinks.html" class="movie-poster-link" aria-label="Book Puella Magi Madoka Magica">
+          <img src="puella.JPG" alt="Puella Magi Madoka Magica the Movie poster">
+        </a>
+        <h2>Puella Magi Madoka Magica the Movie</h2>
+      </article>
+
+      <article class="movie-tile" data-category="now special" data-format="all beanie">
+        <a href="food-drinks.html" class="movie-poster-link" aria-label="Book Moonwalk">
+          <img src="moonwalk.JPG" alt="Moonwalk poster">
+        </a>
+        <h2>Moonwalk</h2>
+      </article>
+
+      <article class="movie-tile" data-category="now special" data-format="all beanie">
+        <a href="food-drinks.html" class="movie-poster-link" aria-label="Book Thagappan">
+          <img src="Thagappan.JPG" alt="Thagappan poster">
+        </a>
+        <h2>Thagappan</h2>
+      </article>
+
+      <article class="movie-tile" data-category="now special" data-format="all beanie">
+        <a href="food-drinks.html" class="movie-poster-link" aria-label="Book Love Bite">
+          <img src="LoveBite.JPG" alt="Love Bite poster">
+        </a>
+        <h2>Love Bite</h2>
+      </article>
+
+      <article class="movie-tile" data-category="now special concert" data-format="all">
+        <a href="food-drinks.html" class="movie-poster-link" aria-label="Book BTS WORLD TOUR ARIRANG">
+          <img src="BTS.JPG" alt="BTS WORLD TOUR ARIRANG poster">
+        </a>
+        <h2>BTS WORLD TOUR 'ARIRANG' IN JAKARTA: LIVE VIEWING</h2>
+      </article>
+
+      <article class="movie-tile" data-category="now special concert" data-format="all">
+        <a href="food-drinks.html" class="movie-poster-link" aria-label="Book Project SEKAI COLORFUL LIVE 6th">
+          <img src="Project.JPG" alt="Project SEKAI COLORFUL LIVE 6th poster">
+        </a>
+        <h2>Project SEKAI COLORFUL LIVE 6th - Crossing - Live Viewing</h2>
+      </article>
+
+      <article class="movie-tile" data-category="now special" data-format="all">
+        <a href="food-drinks.html" class="movie-poster-link" aria-label="Book The Hunger Games: Sunrise on The Reaping">
+          <img src="THG.JPG" alt="The Hunger Games: Sunrise on The Reaping poster">
+        </a>
+        <h2>The Hunger Games: Sunrise on The Reaping</h2>
+      </article>
+
+      <article class="movie-tile" data-category="now special" data-format="all">
+        <a href="food-drinks.html" class="movie-poster-link" aria-label="Book Hello Kadhal">
+          <img src="Hello.JPG" alt="Hello Kadhal poster">
+        </a>
+        <h2>Hello Kadhal</h2>
+      </article>
+
+      <article class="movie-tile" data-category="now special" data-format="all beanie">
+        <a href="food-drinks.html" class="movie-poster-link" aria-label="Book Iraandu Vaanam">
+          <img src="Iraandu.JPG" alt="Iraandu Vaanam poster">
+        </a>
+        <h2>Iraandu Vaanam</h2>
+      </article>
+
+      <article class="movie-tile" data-category="coming heroes" data-format="all">
+        <a href="food-drinks.html" class="movie-poster-link" aria-label="Book Avengers: Secret Wars">
+          <img src="AvengersSecretWars.JPG" alt="Avengers: Secret Wars poster">
+        </a>
+        <h2>Avengers: Secret Wars</h2>
+      </article>
+    </section>
+
+    <p class="movies-empty" id="movies-empty" hidden>No movies match these filters.</p>
+  </main>
+
+  <button class="movies-top-button" id="back-to-top" type="button" aria-label="Back to top">↑</button>
+<dialog class="state-dialog" id="state-dialog" aria-labelledby="state-title">
+  <button class="state-close" id="close-state-picker" type="button" aria-label="Close">×</button>
+  <h2 id="state-title">SET YOUR PREFERRED<br>STATE/AREA</h2>
+  <p class="state-subtitle">Discover experiences in your vicinity</p>
+
+  <div class="state-options" role="radiogroup" aria-label="Choose a state or area">
+    <label class="state-option"><input type="radio" name="state" value="All States/Areas" checked><span>All States/Areas</span></label>
+    <label class="state-option"><input type="radio" name="state" value="Klang Valley"><span>Klang Valley</span></label>
+    <label class="state-option"><input type="radio" name="state" value="Johor"><span>Johor</span></label>
+    <label class="state-option"><input type="radio" name="state" value="Perak"><span>Perak</span></label>
+    <label class="state-option"><input type="radio" name="state" value="Pulau Pinang"><span>Pulau Pinang</span></label>
+    <label class="state-option"><input type="radio" name="state" value="Sabah"><span>Sabah</span></label>
+    <label class="state-option"><input type="radio" name="state" value="Sarawak"><span>Sarawak</span></label>
+    <label class="state-option"><input type="radio" name="state" value="Negeri Sembilan"><span>Negeri Sembilan</span></label>
+    <label class="state-option"><input type="radio" name="state" value="Terengganu"><span>Terengganu</span></label>
+  </div>
+
+  <label class="remember-state">
+    <input id="remember-state" type="checkbox">
+    <span>REMEMBER MY STATE/AREA</span>
+  </label>
+  <button class="state-confirm" id="confirm-state" type="button">Confirm</button>
+</dialog>
+<footer class="site-footer">
+  <div class="footer-main">
+    <nav class="footer-links" aria-label="Footer navigation">
+      <div>
+        <a href="movies.html">Movies</a>
+        <a href="food-drinks.html">Food &amp; Drinks</a>
+        <a href="cinemas.html">Cinemas</a>
+        <a href="events-fun.html">Events</a>
+      </div>
+      <div>
+        <a href="promotions.html">Promotions</a>
+        <a href="support.html">Support</a>
+        <a href="more.html">About Us</a>
+      </div>
+    </nav>
+
+    <div class="footer-connect">
+      <div>
+        <strong>Connect with us</strong>
+        <nav class="social-links" aria-label="Social media">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="X">𝕏</a>
+          <a href="#" aria-label="Instagram">◎</a>
+          <a href="#" aria-label="YouTube">▶</a>
+          <a href="#" aria-label="TikTok">♪</a>
+        </nav>
+      </div>
+</footer>
+
+<button class="footer-back-to-top" id="back-to-top" type="button" aria-label="Back to top">↑</button>
+<script>
+  document.querySelector("#back-to-top").addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+</script>
+<script>
+    const categoryButtons = [...document.querySelectorAll(".category-button")];
+    const formatButtons = [...document.querySelectorAll(".format-button")];
+    const movieTiles = [...document.querySelectorAll(".movie-tile")];
+    const moviesGrid = document.querySelector("#movies-grid");
+    const moviesEmpty = document.querySelector("#movies-empty");
+    const sortSelect = document.querySelector("#movie-sort");
+    const originalOrder = [...movieTiles];
+
+    let activeCategory = "all";
+    let activeFormat = "all";
+
+    function tokens(value) {
+      return value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    }
+
+    function updateMovies() {
+      let visibleCount = 0;
+
+      movieTiles.forEach(tile => {
+        const categories = tokens(tile.dataset.category || "");
+        const formats = tokens(tile.dataset.format || "");
+
+        const categoryMatches =
+          activeCategory === "all" || categories.includes(activeCategory);
+        const formatMatches =
+          activeFormat === "all" || formats.includes(activeFormat);
+
+        tile.hidden = !(categoryMatches && formatMatches);
+        if (!tile.hidden) visibleCount++;
+      });
+
+      moviesEmpty.hidden = visibleCount > 0;
+    }
+
+    categoryButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        activeCategory = button.dataset.category;
+
+        categoryButtons.forEach(item => {
+          const selected = item === button;
+          item.classList.toggle("active", selected);
+          item.setAttribute("aria-pressed", String(selected));
+        });
+
+        updateMovies();
+      });
+    });
+
+    formatButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        activeFormat = button.dataset.format;
+
+        formatButtons.forEach(item => {
+          item.classList.toggle("active", item === button);
+        });
+
+        updateMovies();
+      });
+    });
+
+    sortSelect.addEventListener("change", () => {
+      const sortedTiles = [...originalOrder];
+
+      if (sortSelect.value === "az" || sortSelect.value === "za") {
+        sortedTiles.sort((a, b) => {
+          const result = a.querySelector("h2").textContent.localeCompare(
+            b.querySelector("h2").textContent
+          );
+          return sortSelect.value === "za" ? -result : result;
+        });
+      }
+
+      sortedTiles.forEach(tile => moviesGrid.appendChild(tile));
+      updateMovies();
+    });
+
+    document.querySelector("#back-to-top").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    updateMovies();
+const stateDialog = document.querySelector("#state-dialog");
+const statePickerButton = document.querySelector("#open-state-picker");
+const rememberState = document.querySelector("#remember-state");
+
+const savedState = localStorage.getItem("preferredState");
+if (savedState) {
+  const option = [...document.querySelectorAll('input[name="state"]')]
+    .find(item => item.value === savedState);
+
+  if (option) {
+    option.checked = true;
+    statePickerButton.textContent = `📍 ${savedState}`;
+    rememberState.checked = true;
+  }
+}
+
+statePickerButton.addEventListener("click", () => stateDialog.showModal());
+document.querySelector("#close-state-picker").addEventListener("click", () => stateDialog.close());
+
+document.querySelector("#confirm-state").addEventListener("click", () => {
+  const selected = document.querySelector('input[name="state"]:checked');
+  if (!selected) return;
+
+  statePickerButton.textContent = `📍 ${selected.value}`;
+
+  if (rememberState.checked) {
+    localStorage.setItem("preferredState", selected.value);
+  } else {
+    localStorage.removeItem("preferredState");
+  }
+
+  stateDialog.close();
+});
+  </script>
+<script>
+  document.querySelectorAll(".more-trigger").forEach(button => {
+    const menu = document.getElementById(button.getAttribute("aria-controls"));
+
+    button.addEventListener("click", () => {
+      const isOpen = button.getAttribute("aria-expanded") === "true";
+      button.setAttribute("aria-expanded", String(!isOpen));
+      menu.hidden = isOpen;
+    });
+
+    document.addEventListener("click", event => {
+      if (!button.parentElement.contains(event.target)) {
+        button.setAttribute("aria-expanded", "false");
+        menu.hidden = true;
+      }
+    });
+
+    button.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        button.setAttribute("aria-expanded", "false");
+        menu.hidden = true;
+        button.focus();
+      }
+    });
+  });
+</script>
+</body>
+</html>

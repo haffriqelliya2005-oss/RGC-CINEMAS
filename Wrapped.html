@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MovieClub Wrapped 2026</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: #fff;
+      background: #100b1b;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .wrapped-header {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      height: 56px;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 0 26px;
+      background: #080808;
+    }
+
+    .menu-button {
+      justify-self: start;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: white;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    .wrapped-brand {
+      color: white;
+      font-size: 26px;
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    .header-signin {
+      justify-self: end;
+      color: white;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .wrapped-menu {
+      position: absolute;
+      top: 56px;
+      left: 0;
+      display: none;
+      min-width: 200px;
+      padding: 12px;
+      background: #111;
+    }
+
+    .wrapped-menu.open {
+      display: grid;
+      gap: 12px;
+    }
+
+    .wrapped-menu a {
+      padding: 10px;
+      color: white;
+      text-decoration: none;
+    }
+
+    .wrapped-hero {
+      position: relative;
+      display: grid;
+      min-height: calc(100vh - 56px);
+      place-items: center;
+      overflow: hidden;
+      padding: 36px 20px;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at 50% 55%, rgb(104 13 112 / 55%), transparent 42%),
+        linear-gradient(135deg, #172644, #210b35 48%, #45104c);
+    }
+
+    /* Original CSS scenery keeps the page attractive without external image files. */
+    .wrapped-hero::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background:
+        radial-gradient(circle at 8% 16%, #ffe17b 0 2px, transparent 3px),
+        radial-gradient(circle at 83% 24%, #ffb44f 0 2px, transparent 3px),
+        radial-gradient(circle at 72% 78%, #d85bff 0 2px, transparent 3px),
+        radial-gradient(circle at 25% 70%, #48d9ff 0 2px, transparent 3px),
+        linear-gradient(180deg, transparent 60%, rgb(0 0 0 / 45%));
+      background-size: 170px 130px, 220px 170px, 190px 160px, 240px 180px, auto;
+      content: "";
+    }
+
+    .arcade-decoration {
+      position: absolute;
+      z-index: -1;
+      font-size: clamp(70px, 13vw, 170px);
+      filter: drop-shadow(0 8px 15px rgb(0 0 0 / 55%));
+      opacity: .85;
+      user-select: none;
+    }
+
+    .arcade-decoration.left {
+      top: 18%;
+      left: 2%;
+      transform: rotate(-12deg);
+    }
+
+    .arcade-decoration.right {
+      right: 3%;
+      bottom: 12%;
+      transform: rotate(10deg);
+    }
+
+    .wrapped-content {
+      width: min(720px, 100%);
+      text-align: center;
+    }
+
+    .wrapped-kicker {
+      margin: 0 0 10px;
+      color: #ff88a4;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+
+    .wrapped-title-frame {
+      display: inline-block;
+      padding: 12px 34px 18px;
+      border: 4px dotted #ffad3d;
+      background: rgb(10 8 18 / 72%);
+      box-shadow: 0 0 28px rgb(255 126 42 / 18%);
+    }
+
+    .wrapped-title {
+      margin: 0;
+      color: #fff;
+      font-size: clamp(48px, 10vw, 100px);
+      font-weight: 1000;
+      letter-spacing: 2px;
+      line-height: .95;
+      text-shadow: 4px 5px 0 #e32639;
+    }
+
+    .wrapped-mascots {
+      display: flex;
+      justify-content: center;
+      gap: clamp(8px, 2vw, 24px);
+      margin: 16px 0 8px;
+      font-size: clamp(40px, 7vw, 68px);
+    }
+
+    .wrapped-message {
+      margin: 8px 0 18px;
+      color: #f6e9ff;
+      font-size: clamp(16px, 2.5vw, 21px);
+    }
+
+    .wrapped-signin {
+      display: inline-flex;
+      min-width: 138px;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 0 22px;
+      border: 2px solid #ff6570;
+      background: #ef1022;
+      color: #fff;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-decoration: none;
+      box-shadow: 0 5px 0 #8e0b20;
+      transition: transform .15s ease, background .15s ease;
+    }
+
+    .wrapped-signin:hover {
+      transform: translateY(-2px);
+      background: #ff2637;
+    }
+
+    .wrapped-note {
+      margin-top: 14px;
+      color: #e5d7ef;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      .wrapped-header {
+        padding: 0 16px;
+      }
+
+      .wrapped-brand {
+        font-size: 19px;
+      }
+
+      .arcade-decoration.left {
+        top: 10%;
+        left: -12px;
+      }
+
+      .arcade-decoration.right {
+        right: -10px;
+        bottom: 8%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="wrapped-header">
+    <button class="menu-button" id="menu-button" type="button" aria-label="Open menu" aria-expanded="false">
+      ☰
+    </button>
+
+    <a class="wrapped-brand" href="home.html">RGC CINEMAS</a>
+
+    <a class="header-signin" href="home.html?signin=1&amp;next=wrapped.html">
+      ◉ SIGN IN
+    </a>
+
+    <nav class="wrapped-menu" id="wrapped-menu" aria-label="Main navigation">
+      <a href="home.html">Home</a>
+      <a href="movies.html">Movies</a>
+      <a href="cinemas.html">Cinemas</a>
+      <a href="food-drinks.html">Food &amp; Drinks</a>
+      <a href="promotions.html">Promotions</a>
+    </nav>
+  </header>
+
+  <main class="wrapped-hero">
+    <span class="arcade-decoration left" aria-hidden="true">🦖</span>
+    <span class="arcade-decoration right" aria-hidden="true">🤖</span>
+
+    <section class="wrapped-content" aria-labelledby="wrapped-title">
+      <p class="wrapped-kicker">RGC MOVIECLUB PRESENTS</p>
+
+      <div class="wrapped-title-frame">
+        <h1 class="wrapped-title" id="wrapped-title">WRAPPED<br>2026</h1>
+      </div>
+
+      <div class="wrapped-mascots" aria-hidden="true">
+        <span>🎬</span>
+        <span>🍿</span>
+        <span>🦸</span>
+        <span>🦖</span>
+        <span>🎟️</span>
+      </div>
+
+      <p class="wrapped-message">Sign in to see your year at the movies.</p>
+      <a class="wrapped-signin" href="home.html?signin=1&amp;next=wrapped.html">
+        SIGN IN <span aria-hidden="true">▶</span>
+      </a>
+    </section>
+  </main>
+  <script>
+    const menuButton = document.querySelector("#menu-button");
+    const menu = document.querySelector("#wrapped-menu");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = menu.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+  </script>
+</body>
+</html>

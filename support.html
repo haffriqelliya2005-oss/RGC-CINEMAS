@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support | RGC Cinemas</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .support-header {
+      display: flex;
+      min-height: 78px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 max(6.5%, 24px);
+      background: #17090a;
+    }
+
+    .support-brand {
+      color: #ed1212;
+      font-family: cursive;
+      font-size: 34px;
+      font-style: italic;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .support-nav {
+      display: flex;
+      gap: 30px;
+    }
+
+    .support-nav a {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .support-nav a:first-child {
+      color: #ff5a16;
+    }
+
+    .support-hero {
+      display: grid;
+      min-height: 420px;
+      place-items: center;
+      padding: 48px 20px;
+      background:
+        linear-gradient(90deg, rgb(70 0 0 / 74%), rgb(125 4 12 / 78%), rgb(35 0 4 / 88%)),
+        url("popcorn.PNG") left center / cover no-repeat,
+        #760b12;
+      text-align: center;
+    }
+
+    .support-hero-content {
+      width: min(1140px, 100%);
+    }
+
+    .support-hero h1 {
+      margin-bottom: 14px;
+      font-size: clamp(28px, 3.5vw, 44px);
+      font-weight: 400;
+      line-height: 1.55;
+    }
+
+    .support-search {
+      display: flex;
+      width: 100%;
+      height: 66px;
+      margin-top: 38px;
+      overflow: hidden;
+      border-radius: 6px;
+      background: #fff;
+    }
+
+    .support-search input {
+      min-width: 0;
+      flex: 1;
+      padding: 0 16px;
+      border: 0;
+      outline: 0;
+      color: #222;
+      font-size: 16px;
+    }
+
+    .support-search button {
+      width: 66px;
+      border: 0;
+      background: #f06412;
+      color: #fff;
+      font-size: 26px;
+      cursor: pointer;
+    }
+
+    .support-options {
+      display: grid;
+      max-width: 1260px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+      margin: 0 auto;
+      padding: 64px 24px;
+      background: #050505;
+    }
+
+    .support-option {
+      padding: 10px 20px;
+      color: #fff;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .support-option:hover h2 {
+      color: #ff332b;
+    }
+
+    .support-icon {
+      display: block;
+      margin-bottom: 24px;
+      color: #ed2024;
+      font-size: 54px;
+    }
+
+    .support-option h2 {
+      margin-bottom: 18px;
+      font-size: 22px;
+      font-weight: 400;
+    }
+
+    .support-option p {
+      color: #eee;
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .support-knowledge,
+    .support-enquiry {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 44px 24px;
+      color: #fff;
+    }
+
+    .support-knowledge h2,
+    .support-enquiry h2 {
+      margin-bottom: 22px;
+      font-size: 30px;
+    }
+
+    .support-faq {
+      padding: 18px 0;
+      border-bottom: 1px solid #444;
+    }
+
+    .support-faq summary {
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .support-faq p {
+      padding-top: 12px;
+      color: #ccc;
+      line-height: 1.6;
+    }
+
+    .support-no-results {
+      padding: 16px 0;
+      color: #ccc;
+    }
+
+    .support-enquiry {
+      padding-bottom: 70px;
+    }
+
+    .support-enquiry p {
+      margin-bottom: 18px;
+      color: #ccc;
+      line-height: 1.5;
+    }
+
+    .support-enquiry a {
+      color: #ff5a16;
+    }
+
+    @media (max-width: 600px) {
+      .support-header {
+        min-height: 64px;
+      }
+
+      .support-nav {
+        gap: 16px;
+      }
+
+      .support-hero {
+        min-height: 340px;
+      }
+
+      .support-options {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 42px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="support-header">
+    <a class="support-brand" href="home.html" aria-label="RGC Cinemas home">RGC</a>
+    <nav class="support-nav" aria-label="Support navigation">
+      <a href="home.html">Home</a>
+      <a href="#knowledge-base">Knowledge Base</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="support-hero" aria-labelledby="support-title">
+      <div class="support-hero-content">
+        <h1 id="support-title">
+          Dedicated Customer Service available daily<br>
+          from 10:00AM to 7:00PM
+        </h1>
+
+        <form class="support-search" id="support-search">
+          <input id="support-search-input" type="search"
+                 placeholder="Search articles" aria-label="Search support articles">
+          <button type="submit" aria-label="Search">⌕</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="support-options" aria-label="Support options">
+      <a class="support-option" href="#knowledge-base">
+        <span class="support-icon" aria-hidden="true">▤</span>
+        <h2>User Guides and Frequently Asked Questions (FAQs)</h2>
+        <p>Browse through the user guides and FAQs.</p>
+      </a>
+
+      <a class="support-option" href="#enquiry">
+        <span class="support-icon" aria-hidden="true">▢?</span>
+        <h2>Submit an Enquiry</h2>
+        <p>Send us an enquiry if you need any assistance.</p>
+      </a>
+    </section>
+
+    <section class="support-knowledge" id="knowledge-base">
+      <h2>Knowledge Base</h2>
+
+      <details class="support-faq">
+        <summary>How can I book movie tickets?</summary>
+        <p>Choose a movie, cinema, showtime, and seats on the RGC website, then follow the checkout steps.</p>
+      </details>
+
+      <details class="support-faq">
+        <summary>Where can I find my booking confirmation?</summary>
+        <p>Check the email address or phone number you used when booking, including your junk or spam folder.</p>
+      </details>
+
+      <details class="support-faq">
+        <summary>Can I change or cancel my booking?</summary>
+        <p>For help with changing or cancelling a booking, contact customer service with your booking details.</p>
+      </details>
+
+      <details class="support-faq">
+        <summary>How do I find cinema locations and showtimes?</summary>
+        <p>Use the Cinemas page to browse locations and the Movies page to view available movies.</p>
+      </details>
+
+      <p class="support-no-results" id="support-no-results" hidden>
+        No support articles match your search.
+      </p>
+    </section>
+
+    <section class="support-enquiry" id="enquiry">
+      <h2>Submit an Enquiry</h2>
+      <p>
+        Customer service is available daily from 10:00AM to 7:00PM.
+        Add your official support contact details here so visitors can reach your team.
+      </p>
+      <p><a href="mailto:">Email customer support</a> (add your support email address to this link).</p>
+    </section>
+  </main>
+<footer class="site-footer">
+  <div class="footer-main">
+    <nav class="footer-links" aria-label="Footer navigation">
+      <div>
+        <a href="movies.html">Movies</a>
+        <a href="food-drinks.html">Food &amp; Drinks</a>
+        <a href="cinemas.html">Cinemas</a>
+        <a href="events-fun.html">Events</a>
+      </div>
+      <div>
+        <a href="promotions.html">Promotions</a>
+        <a href="support.html">Support</a>
+        <a href="more.html">About Us</a>
+      </div>
+    </nav>
+
+    <div class="footer-connect">
+      <div>
+        <strong>Connect with us</strong>
+        <nav class="social-links" aria-label="Social media">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="X">𝕏</a>
+          <a href="#" aria-label="Instagram">◎</a>
+          <a href="#" aria-label="YouTube">▶</a>
+          <a href="#" aria-label="TikTok">♪</a>
+        </nav>
+      </div>
+</footer>
+ <script>
+    const searchForm = document.querySelector("#support-search");
+    const searchInput = document.querySelector("#support-search-input");
+    const articles = [...document.querySelectorAll(".support-faq")];
+    const noResults = document.querySelector("#support-no-results");
+
+    function filterArticles() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      articles.forEach(article => {
+        const matches = article.textContent.toLowerCase().includes(query);
+        article.hidden = !matches;
+        if (matches) visibleCount++;
+      });
+
+      noResults.hidden = visibleCount > 0;
+    }
+
+    searchForm.addEventListener("submit", event => {
+      event.preventDefault();
+      filterArticles();
+      document.querySelector("#knowledge-base").scrollIntoView({ behavior: "smooth" });
+    });
+
+    searchInput.addEventListener("input", filterArticles);
+  </script>
+</body>
+</html>

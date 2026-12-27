@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Food &amp; Drinks | RGC Cinemas</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body[data-page="food"] {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 50% 0, rgb(70 20 22 / 22%), transparent 58%),
+        #111;
+    }
+
+    .food-page {
+      width: min(1100px, 92%);
+      margin: clamp(30px, 5vw, 58px) auto 80px;
+    }
+
+    .food-heading {
+      margin-bottom: 30px;
+    }
+
+    .food-heading h1 {
+      margin: 0 0 8px;
+      font-size: clamp(30px, 4vw, 42px);
+    }
+
+    .food-heading > p {
+      max-width: 760px;
+      margin: 0;
+      color: #bbb;
+      line-height: 1.65;
+    }
+
+    .booking-info {
+      margin-top: 22px;
+      padding: 17px 19px;
+      border: 1px solid #383838;
+      border-left: 4px solid #ed1c24;
+      border-radius: 9px;
+      background: linear-gradient(110deg, #242424, #1a1a1a);
+      color: #eee;
+      line-height: 1.65;
+    }
+
+    .food-section-title {
+      margin: 38px 0 18px;
+      font-size: clamp(24px, 3vw, 30px);
+    }
+
+    .food-info-box,
+    .food-order {
+      padding: clamp(20px, 3vw, 30px);
+      border: 1px solid #3b3b3b;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #202020, #181818);
+      box-shadow: 0 12px 32px rgb(0 0 0 / 18%);
+    }
+
+    .food-info-box h2,
+    .food-order h2 {
+      margin: 0 0 22px;
+      font-size: 24px;
+    }
+
+    .food-form-group {
+      margin-bottom: 20px;
+    }
+
+    .food-form-group:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .food-form-group label {
+      display: block;
+      margin-bottom: 9px;
+      color: #f2f2f2;
+      font-weight: 700;
+    }
+
+    .food-form-group input,
+    .food-form-group select {
+      width: 100%;
+      min-height: 50px;
+      padding: 13px 15px;
+      border: 1px solid #505050;
+      border-radius: 8px;
+      outline: none;
+      background: #292929;
+      color: #fff;
+      font: inherit;
+      transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+    }
+
+    .food-form-group input::placeholder {
+      color: #929292;
+    }
+
+    .food-form-group input:focus,
+    .food-form-group select:focus {
+      border-color: #ed1c24;
+      background: #303030;
+      box-shadow: 0 0 0 3px rgb(237 28 36 / 16%);
+    }
+
+    .food-form-group select option {
+      background: #202020;
+      color: #fff;
+    }
+
+    .food-note {
+      margin: 8px 0 0;
+      color: #aaa;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .food-collection {
+      margin-top: 24px;
+      padding: 17px 19px;
+      border: 1px solid #353535;
+      border-radius: 9px;
+      background: #252525;
+      color: #eee;
+      line-height: 1.6;
+    }
+
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .food-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 18px;
+      border: 1px solid #3c3c3c;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #222, #191919);
+      box-shadow: 0 8px 22px rgb(0 0 0 / 14%);
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+
+    .food-card:hover {
+      transform: translateY(-4px);
+      border-color: #ed1c24;
+      box-shadow: 0 14px 28px rgb(0 0 0 / 25%);
+    }
+
+    .food-image {
+      display: grid;
+      height: 155px;
+      place-items: center;
+      border: 1px solid #383838;
+      border-radius: 10px;
+      background:
+        radial-gradient(circle at 50% 35%, rgb(237 28 36 / 15%), transparent 52%),
+        #292929;
+      font-size: 66px;
+    }
+
+    .food-card h3 {
+      margin: 17px 0 5px;
+      font-size: 19px;
+    }
+
+    .food-category {
+      margin: 0;
+      color: #aaa;
+      font-size: 13px;
+    }
+
+    .food-price {
+      margin: 13px 0 0;
+      color: #ff555b;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .food-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: auto;
+      padding-top: 17px;
+    }
+
+    .food-controls button {
+      width: 40px;
+      height: 40px;
+      border: 1px solid #ed1c24;
+      border-radius: 8px;
+      background: #ed1c24;
+      color: #fff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      transition: transform .18s ease, background-color .18s ease, opacity .18s ease;
+    }
+
+    .food-controls button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: #c9141c;
+    }
+
+    .food-controls button:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
+
+    .food-quantity {
+      min-width: 28px;
+      color: #fff;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .food-order {
+      margin-top: 38px;
+    }
+
+    .food-order-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin: 13px 0;
+      color: #ddd;
+    }
+
+    .food-total {
+      margin-top: 20px;
+      padding-top: 19px;
+      border-top: 1px solid #494949;
+      color: #fff;
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .food-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 23px;
+    }
+
+    .food-actions button {
+      flex: 1 1 220px;
+      min-height: 50px;
+      padding: 14px 18px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .18s ease, background-color .18s ease, border-color .18s ease, opacity .18s ease;
+    }
+
+    .food-actions button:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .food-continue {
+      background: #ed1c24;
+      color: #fff;
+    }
+
+    .food-continue:hover:not(:disabled) {
+      background: #c9161d;
+    }
+
+    .food-continue:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+
+    .food-skip {
+      border-color: #666 !important;
+      background: transparent;
+      color: #fff;
+    }
+
+    .food-skip:hover {
+      border-color: #aaa !important;
+      background: #292929;
+    }
+
+    :where(a, button, input, select):focus-visible {
+      outline: 2px solid #ff555b;
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 600px) {
+      .food-page {
+        width: min(100% - 28px, 520px);
+        margin-top: 28px;
+      }
+
+      .food-grid {
+        grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+        gap: 13px;
+      }
+
+      .food-card {
+        padding: 13px;
+      }
+
+      .food-image {
+        height: 125px;
+        font-size: 54px;
+      }
+
+      .food-info-box,
+      .food-order {
+        padding: 19px;
+      }
+
+      .food-total {
+        font-size: 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+
+<body data-page="food">
+  <header class="header movies-header">
+    <a class="logo" href="home.html" aria-label="RGC Cinemas home">RGC</a>
+    <a class="location" href="cinemas.html">📍 All States / Areas</a>
+
+    <nav class="nav" aria-label="Main navigation">
+      <a href="movies.html">Movies</a>
+      <a href="cinemas.html">Cinemas</a>
+      <a class="active" href="food-drinks.html" aria-current="page">Food &amp; Drinks</a>
+      <a href="events-fun.html">Events &amp; Fun </a>
+      <a href="promotions.html">Promotions</a>
+      <div class="nav-more">
+        <button class="more-trigger" id="more-button" type="button"
+          aria-expanded="false" aria-controls="more-menu">
+          More <span aria-hidden="true">⌄</span>
+        </button>
+        <div class="more-menu" id="more-menu" hidden>
+          <a href="support.html">Support</a>
+          <a href="more.html">About Us</a>
+        </div>
+      </div>
+    </nav>
+
+    <a class="signin" href="home.html?signin=1">♙ Sign in</a>
+  </header>
+
+  <main class="food-page">
+    <div class="food-heading">
+      <h1>Food &amp; Drinks</h1>
+      <p>
+        Enjoy your favourite cinema snacks, popcorn and beverages.
+        Order online and collect your food at the cinema counter.
+      </p>
+      <div class="booking-info" id="booking-info" aria-live="polite">
+        Checking your booking...
+      </div>
+    </div>
+
+    <section class="food-info-box" aria-labelledby="order-info-title">
+      <h2 id="order-info-title">Order Information</h2>
+
+      <div class="food-form-group">
+        <label for="food-cinema">Select Cinema Location</label>
+        <select id="food-cinema" required>
+          <option value="">Choose your cinema</option>
+          <optgroup label="Sarawak">
+            <option value="Boulevard Bintulu">Boulevard Bintulu</option>
+            <option value="Miri">Miri</option>
+            <option value="Vivacity Kuching">Vivacity Kuching</option>
+          </optgroup>
+          <optgroup label="Klang Valley">
+            <option value="KSL Klang (New)">KSL Klang (New)</option>
+            <option value="Pavilion Kuala Lumpur">Pavilion Kuala Lumpur</option>
+            <option value="Sunway Pyramid">Sunway Pyramid</option>
+            <option value="1 Utama">1 Utama</option>
+          </optgroup>
+          <optgroup label="Johor">
+            <option value="Tebrau City">Tebrau City</option>
+            <option value="Paradigm Mall Johor Bahru">Paradigm Mall Johor Bahru</option>
+          </optgroup>
+          <optgroup label="Perak">
+            <option value="Ipoh Parade">Ipoh Parade</option>
+            <option value="AEON Mall Kinta City">AEON Mall Kinta City</option>
+          </optgroup>
+          <optgroup label="Pulau Pinang">
+            <option value="Gurney Plaza">Gurney Plaza</option>
+            <option value="Queensbay Mall">Queensbay Mall</option>
+          </optgroup>
+          <optgroup label="Sabah">
+            <option value="Imago Shopping Mall">Imago Shopping Mall</option>
+          </optgroup>
+          <optgroup label="Negeri Sembilan">
+            <option value="Seremban">Seremban</option>
+          </optgroup>
+          <optgroup label="Terengganu">
+            <option value="Kuala Terengganu">Kuala Terengganu</option>
+          </optgroup>
+        </select>
+        <p class="food-note">Select the cinema where you want to collect your food.</p>
+      </div>
+
+      <div class="food-form-group">
+        <label for="customer-name">Customer Name</label>
+        <input type="text" id="customer-name" placeholder="Enter your full name" autocomplete="name">
+      </div>
+
+      <div class="food-form-group">
+        <label for="customer-phone">Contact Number</label>
+        <input type="tel" id="customer-phone" placeholder="Example: 0123456789" autocomplete="tel">
+      </div>
+
+      <div class="food-collection">
+        <strong>Collection Method: Counter Pickup</strong>
+        <p class="food-note">
+          After successful payment, your receipt will be generated.
+          Present your receipt at the selected cinema counter when collecting your order.
+        </p>
+      </div>
+    </section>
+
+    <h2 class="food-section-title">Our Menu</h2>
+    <div class="food-grid" id="food-grid"></div>
+
+    <section class="food-order" aria-labelledby="food-order-title">
+      <h2 id="food-order-title">Your Food Order</h2>
+      <div id="food-order-list">
+        <p class="food-note">You haven't selected any items yet.</p>
+      </div>
+
+      <div class="food-order-row food-total">
+        <span>Food &amp; Drinks Total</span>
+        <span id="food-total">RM 0.00</span>
+      </div>
+
+      <p class="food-note" id="order-message">
+        Add your favourite items to continue.
+      </p>
+
+      <div class="food-actions">
+        <button class="food-continue" id="continue-food" type="button">
+          Continue to Payment
+        </button>
+        <button class="food-skip" id="skip-food" type="button">
+          Skip Food &amp; Drinks
+        </button>
+      </div>
+    </section>
+  </main>
+<footer class="site-footer">
+  <div class="footer-main">
+    <nav class="footer-links" aria-label="Footer navigation">
+      <div>
+        <a href="movies.html">Movies</a>
+        <a href="food-drinks.html">Food &amp; Drinks</a>
+        <a href="cinemas.html">Cinemas</a>
+        <a href="events-fun.html">Events</a>
+      </div>
+      <div>
+        <a href="promotions.html">Promotions</a>
+        <a href="support.html">Support</a>
+        <a href="more.html">About Us</a>
+      </div>
+    </nav>
+
+    <div class="footer-connect">
+      <div>
+        <strong>Connect with us</strong>
+        <nav class="social-links" aria-label="Social media">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="X">𝕏</a>
+          <a href="#" aria-label="Instagram">◎</a>
+          <a href="#" aria-label="YouTube">▶</a>
+          <a href="#" aria-label="TikTok">♪</a>
+        </nav>
+      </div>
+</footer>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      let booking = null;
+
+      try {
+        const savedBooking = sessionStorage.getItem("rgcPendingBooking");
+        booking = savedBooking ? JSON.parse(savedBooking) : null;
+      } catch (error) {
+        console.error("Could not read booking.", error);
+      }
+
+      const hasMovieBooking =
+        booking &&
+        booking.movie &&
+        booking.date &&
+        booking.showtime &&
+        Array.isArray(booking.seats) &&
+        booking.seats.length > 0;
+
+      const bookingInfo = document.querySelector("#booking-info");
+      const cinemaSelect = document.querySelector("#food-cinema");
+      const skipButton = document.querySelector("#skip-food");
+      const customerName = document.querySelector("#customer-name");
+      const customerPhone = document.querySelector("#customer-phone");
+      const continueButton = document.querySelector("#continue-food");
+      const grid = document.querySelector("#food-grid");
+      const orderList = document.querySelector("#food-order-list");
+      const totalDisplay = document.querySelector("#food-total");
+      const orderMessage = document.querySelector("#order-message");
+
+      const bookingMode = hasMovieBooking ? "movie-with-food" : "food-only";
+
+      if (hasMovieBooking) {
+        bookingInfo.textContent =
+          `Movie Booking: ${booking.movie} | ${booking.date} | ` +
+          `${booking.showtime} | ${booking.seats.length} seat(s). ` +
+          "You can add food to your booking.";
+
+        if (booking.cinema) {
+          const cinemaOption = [...cinemaSelect.options].find(option =>
+            option.value.toLowerCase() === String(booking.cinema).toLowerCase()
+          );
+
+          if (cinemaOption) {
+            cinemaSelect.value = cinemaOption.value;
+            cinemaSelect.disabled = true;
+          }
+        }
+
+        skipButton.style.display = "block";
+        customerName.required = false;
+        customerPhone.required = false;
+      } else {
+        bookingInfo.textContent =
+          "Food-Only Booking: You can order food and drinks without purchasing " +
+          "movie tickets. Choose your cinema and collect your order at the counter.";
+
+        skipButton.style.display = "none";
+        customerName.required = true;
+        customerPhone.required = true;
+
+        booking = {
+          bookingType: "food-only",
+          movie: null,
+          cinema: "",
+          date: null,
+          showtime: null,
+          seats: [],
+          foodItems: [],
+          foodTotal: 0,
+          collectionMethod: "Counter Pickup"
+        };
+      }
+
+      const products = [
+        { id: "popcorn-small", name: "Small Popcorn", category: "Popcorn", price: 8, icon: "🍿" },
+        { id: "popcorn-large", name: "Large Popcorn", category: "Popcorn", price: 13, icon: "🍿" },
+        { id: "soft-drink", name: "Soft Drink", category: "Beverages", price: 6, icon: "🥤" },
+        { id: "mineral-water", name: "Mineral Water", category: "Beverages", price: 4, icon: "💧" },
+        { id: "nachos", name: "Cheese Nachos", category: "Snacks", price: 12, icon: "🧀" },
+        { id: "combo", name: "Popcorn & Drink Combo", category: "Combo Sets", price: 17, icon: "🍿" }
+      ];
+
+      const quantities = Object.fromEntries(products.map(product => [product.id, 0]));
+
+      function renderProducts() {
+        grid.replaceChildren();
+
+        products.forEach(product => {
+          const card = document.createElement("article");
+          card.className = "food-card";
+
+          const image = document.createElement("div");
+          image.className = "food-image";
+          image.setAttribute("aria-hidden", "true");
+          image.textContent = product.icon;
+
+          const title = document.createElement("h3");
+          title.textContent = product.name;
+
+          const category = document.createElement("p");
+          category.className = "food-category";
+          category.textContent = product.category;
+
+          const price = document.createElement("p");
+          price.className = "food-price";
+          price.textContent = `RM ${product.price.toFixed(2)}`;
+
+          const controls = document.createElement("div");
+          controls.className = "food-controls";
+
+          const minus = document.createElement("button");
+          minus.type = "button";
+          minus.textContent = "−";
+          minus.disabled = quantities[product.id] === 0;
+          minus.setAttribute("aria-label", `Remove one ${product.name}`);
+
+          const quantity = document.createElement("span");
+          quantity.className = "food-quantity";
+          quantity.textContent = quantities[product.id];
+
+          const plus = document.createElement("button");
+          plus.type = "button";
+          plus.textContent = "+";
+          plus.setAttribute("aria-label", `Add one ${product.name}`);
+
+          minus.addEventListener("click", () => {
+            if (quantities[product.id] > 0) {
+              quantities[product.id]--;
+              renderProducts();
+              renderOrder();
+            }
+          });
+
+          plus.addEventListener("click", () => {
+            quantities[product.id]++;
+            renderProducts();
+            renderOrder();
+          });
+
+          controls.append(minus, quantity, plus);
+          card.append(image, title, category, price, controls);
+          grid.appendChild(card);
+        });
+      }
+
+      function renderOrder() {
+        orderList.replaceChildren();
+        let total = 0;
+        let itemCount = 0;
+
+        products.forEach(product => {
+          const quantity = quantities[product.id];
+          if (quantity === 0) return;
+
+          itemCount += quantity;
+          const subtotal = quantity * product.price;
+          total += subtotal;
+
+          const row = document.createElement("div");
+          row.className = "food-order-row";
+
+          const name = document.createElement("span");
+          name.textContent = `${product.name} × ${quantity}`;
+
+          const price = document.createElement("strong");
+          price.textContent = `RM ${subtotal.toFixed(2)}`;
+
+          row.append(name, price);
+          orderList.appendChild(row);
+        });
+
+        if (itemCount === 0) {
+          const message = document.createElement("p");
+          message.className = "food-note";
+          message.textContent = "You haven't selected any items yet.";
+          orderList.appendChild(message);
+        }
+
+        totalDisplay.textContent = `RM ${total.toFixed(2)}`;
+
+        if (bookingMode === "food-only") {
+          if (itemCount === 0) {
+            orderMessage.textContent = "Please select at least one food or drink item.";
+            continueButton.disabled = true;
+          } else {
+            orderMessage.textContent =
+              `${itemCount} item(s) selected. Your order will be collected at the cinema counter.`;
+            continueButton.disabled = false;
+          }
+        } else {
+          orderMessage.textContent = itemCount > 0
+            ? "Your food order will be added to your movie booking."
+            : "You can continue without purchasing food.";
+          continueButton.disabled = false;
+        }
+      }
+
+      function saveFoodOrder() {
+        const cinema = cinemaSelect.value;
+        const name = customerName.value.trim();
+        const phone = customerPhone.value.trim();
+
+        if (!cinema) {
+          alert("Please select a cinema location.");
+          cinemaSelect.focus();
+          return;
+        }
+
+        if (bookingMode === "food-only") {
+          if (!name) {
+            alert("Please enter your name.");
+            customerName.focus();
+            return;
+          }
+
+          if (!phone || !/^[0-9+\-\s]{8,20}$/.test(phone)) {
+            alert("Please enter a valid contact number.");
+            customerPhone.focus();
+            return;
+          }
+        }
+
+        const foodItems = products
+          .filter(product => quantities[product.id] > 0)
+          .map(product => ({
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            quantity: quantities[product.id],
+            subtotal: product.price * quantities[product.id]
+          }));
+
+        booking.foodItems = foodItems;
+        booking.foodTotal = foodItems.reduce((sum, item) => sum + item.subtotal, 0);
+        booking.cinema = cinema;
+        booking.foodCustomer = { name, phone };
+        booking.collectionMethod = "Counter Pickup";
+        booking.foodBookingDate = new Date().toISOString();
+
+        try {
+          if (bookingMode === "food-only") {
+            booking.bookingType = "food-only";
+            sessionStorage.setItem("rgcPendingFoodOrder", JSON.stringify(booking));
+          } else {
+            booking.bookingType = "movie-with-food";
+            sessionStorage.setItem("rgcPendingBooking", JSON.stringify(booking));
+          }
+
+          location.assign("payment.html");
+        } catch (error) {
+          console.error("Could not save the food order.", error);
+          alert("Could not save your order. Please try again.");
+        }
+      }
+
+      continueButton.addEventListener("click", saveFoodOrder);
+
+      skipButton.addEventListener("click", () => {
+        if (bookingMode !== "movie-with-food") return;
+
+        products.forEach(product => {
+          quantities[product.id] = 0;
+        });
+
+        saveFoodOrder();
+      });
+
+      const moreButton = document.querySelector("#more-button");
+      const moreMenu = document.querySelector("#more-menu");
+
+      moreButton.addEventListener("click", () => {
+        const open = moreButton.getAttribute("aria-expanded") !== "true";
+        moreButton.setAttribute("aria-expanded", String(open));
+        moreMenu.hidden = !open;
+      });
+
+      document.addEventListener("click", event => {
+        if (!event.target.closest(".nav-more")) {
+          moreButton.setAttribute("aria-expanded", "false");
+          moreMenu.hidden = true;
+        }
+      });
+
+      renderProducts();
+      renderOrder();
+    });
+  </script>
+</body>
+</html>

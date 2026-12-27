@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Events &amp; Fun | RGC Cinemas</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+    }
+
+    .events-page {
+      width: min(1400px, 92%);
+      margin: 35px auto 70px;
+    }
+
+    .events-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .events-heading h1 {
+      margin: 0 0 7px;
+      font-size: clamp(30px, 4vw, 44px);
+    }
+
+    .events-heading p {
+      max-width: 700px;
+      margin: 0;
+      color: #aaa;
+      line-height: 1.6;
+    }
+
+    .events-dropdown {
+      position: relative;
+      flex: 0 0 auto;
+    }
+
+    .events-dropdown-button {
+      min-width: 180px;
+      min-height: 44px;
+      padding: 11px 14px;
+      border: 1px solid #777;
+      border-radius: 7px;
+      background: #1b1b1b;
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .events-dropdown-button:hover,
+    .events-dropdown-button[aria-expanded="true"] {
+      border-color: #ed1c24;
+      background: #292929;
+    }
+
+    .events-dropdown-menu {
+      position: absolute;
+      z-index: 30;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 260px;
+      padding: 8px;
+      border: 1px solid #444;
+      border-radius: 9px;
+      background: #202020;
+      box-shadow: 0 18px 45px rgb(0 0 0 / 45%);
+    }
+
+    .events-dropdown-menu[hidden] {
+      display: none;
+    }
+
+    .events-option {
+      display: block;
+      width: 100%;
+      padding: 12px 13px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: #fff;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: .18s ease;
+    }
+
+    .events-option:hover,
+    .events-option.active {
+      background: #ed1c24;
+    }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .event-card {
+      overflow: hidden;
+      border: 1px solid #3a3a3a;
+      border-radius: 12px;
+      background: #1b1b1b;
+      transition: transform .22s ease, border-color .22s ease;
+    }
+
+    .event-card:hover {
+      transform: translateY(-5px);
+      border-color: #ed1c24;
+    }
+
+    .event-banner {
+      display: grid;
+      min-height: 220px;
+      place-items: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 50% 40%, rgb(237 28 36 / 30%), transparent 42%),
+        linear-gradient(135deg, #292929, #111);
+      text-align: center;
+    }
+
+    .event-banner span {
+      display: block;
+      color: #ed1c24;
+      font-size: 56px;
+    }
+
+    .event-banner strong {
+      display: block;
+      max-width: 260px;
+      margin-top: 10px;
+      color: #fff;
+      font-size: 23px;
+    }
+
+    .event-content {
+      padding: 20px;
+    }
+
+    .event-content h2 {
+      margin: 0 0 8px;
+      font-size: 21px;
+    }
+
+    .event-category {
+      margin: 0 0 14px;
+      color: #ed1c24;
+      font-weight: 700;
+    }
+
+    .event-description {
+      min-height: 66px;
+      margin: 0 0 16px;
+      color: #bbb;
+      line-height: 1.5;
+    }
+
+    .event-button {
+      width: 100%;
+      min-height: 46px;
+      border: 0;
+      border-radius: 7px;
+      background: #ed1c24;
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .18s ease;
+    }
+
+    .event-button:hover {
+      background: #c9141c;
+      transform: translateY(-2px);
+    }
+
+    .empty-events {
+      display: grid;
+      min-height: 300px;
+      place-items: center;
+      border: 1px solid #3a3a3a;
+      border-radius: 12px;
+      color: #aaa;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .events-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .events-page {
+        width: min(100% - 28px, 520px);
+        margin-top: 28px;
+      }
+
+      .events-heading {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .events-dropdown,
+      .events-dropdown-button {
+        width: 100%;
+      }
+
+      .events-dropdown-menu {
+        right: auto;
+        left: 0;
+        width: 100%;
+      }
+
+      .events-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body data-page="events">
+  <header class="header movies-header">
+    <a class="logo" href="home.html" aria-label="RGC Cinemas home">RGC</a>
+    <a class="location" href="cinemas.html">📍 Sarawak</a>
+
+    <nav class="nav" aria-label="Main navigation">
+      <a href="movies.html">Movies</a>
+      <a href="cinemas.html">Cinemas</a>
+      <a href="food-drinks.html">Food &amp; Drinks</a>
+      <a class="active" href="events-fun.html" aria-current="page">
+        Events &amp; Fun 
+      </a>
+      <a href="promotions.html">Promotions</a>
+
+      <div class="nav-more">
+        <button class="more-trigger" id="more-button" type="button"
+          aria-expanded="false" aria-controls="more-menu">
+          More <span aria-hidden="true">⌄</span>
+        </button>
+        <div class="more-menu" id="more-menu" hidden>
+          <a href="support.html">Support</a>
+          <a href="more.html">About Us</a>
+        </div>
+      </div>
+    </nav>
+
+    <a class="signin" href="home.html?signin=1">♙ Sign in</a>
+  </header>
+
+  <main class="events-page">
+    <div class="events-heading">
+      <div>
+        <h1 id="events-title">Events &amp; Fun</h1>
+        <p id="events-description">
+          Discover special cinema campaigns, stories and exclusive experiences.
+        </p>
+      </div>
+
+      <div class="events-dropdown">
+        <button class="events-dropdown-button" id="events-trigger"
+          type="button" aria-haspopup="true" aria-expanded="false"
+          aria-controls="events-menu">
+          RGC Wrapped 2026 <span aria-hidden="true">⌄</span>
+        </button>
+
+        <div class="events-dropdown-menu" id="events-menu" hidden>
+          <button class="events-option active" type="button"
+            data-category="wrapped">RGC Wrapped 2026</button>
+          <button class="events-option" type="button"
+            data-category="heroes">Home Of Heroes</button>
+          <button class="events-option" type="button"
+            data-category="stories">Stories</button>
+          <button class="events-option" type="button"
+            data-category="events">Events</button>
+          <button class="events-option" type="button"
+            data-category="horror">Halls of Horror (Beware)</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="events-grid" id="events-grid"
+      aria-label="Events and activities"></section>
+  </main>
+<footer class="site-footer">
+  <div class="footer-main">
+    <nav class="footer-links" aria-label="Footer navigation">
+      <div>
+        <a href="movies.html">Movies</a>
+        <a href="food-drinks.html">Food &amp; Drinks</a>
+        <a href="cinemas.html">Cinemas</a>
+        <a href="events-fun.html">Events</a>
+      </div>
+      <div>
+        <a href="promotions.html">Promotions</a>
+        <a href="support.html">Support</a>
+        <a href="more.html">About Us</a>
+      </div>
+    </nav>
+
+    <div class="footer-connect">
+      <div>
+        <strong>Connect with us</strong>
+        <nav class="social-links" aria-label="Social media">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="X">𝕏</a>
+          <a href="#" aria-label="Instagram">◎</a>
+          <a href="#" aria-label="YouTube">▶</a>
+          <a href="#" aria-label="TikTok">♪</a>
+        </nav>
+      </div>
+</footer>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const trigger = document.querySelector("#events-trigger");
+      const menu = document.querySelector("#events-menu");
+      const grid = document.querySelector("#events-grid");
+      const title = document.querySelector("#events-title");
+      const description = document.querySelector("#events-description");
+      const options = document.querySelectorAll(".events-option");
+
+      const moreButton = document.querySelector("#more-button");
+      const moreMenu = document.querySelector("#more-menu");
+
+      moreButton.addEventListener("click", event => {
+        event.stopPropagation();
+        const open = moreButton.getAttribute("aria-expanded") !== "true";
+        moreButton.setAttribute("aria-expanded", String(open));
+        moreMenu.hidden = !open;
+      });
+
+      const categories = {
+        wrapped: {
+          label: "RGC Wrapped 2026",
+          description: "Relive your movie moments and discover your cinema highlights.",
+          items: [
+            ["🎬", "My 2026 Movie Wrap", "Cinema Highlights",
+              "View your movie year in one exciting cinema recap."],
+            ["🏆", "Top Movies of the Year", "Awards",
+              "See the biggest movies and moments that shaped 2026."],
+            ["🎟️", "Your Cinema Journey", "Personal Replay",
+              "Celebrate the tickets, formats and cinemas you visited."]
+          ]
+        },
+        heroes: {
+          label: "Home Of Heroes",
+          description: "Explore hero-themed screenings and special cinematic experiences.",
+          items: [
+            ["🦸", "Heroes Movie Marathon", "Special Screening",
+              "A complete day of superhero adventures on the big screen."],
+            ["⚡", "Hero Premiere Night", "Premiere",
+              "Join an exclusive premiere experience with fellow fans."],
+            ["🎭", "Costume Screening", "Fan Event",
+              "Dress as your favourite hero and take part in the fun."]
+          ]
+        },
+        stories: {
+          label: "Stories",
+          description: "Read cinema stories, behind-the-scenes features and fan stories.",
+          items: [
+            ["📖", "Behind the Scenes", "Cinema Stories",
+              "Explore how major movie moments are brought to life."],
+            ["✨", "Fan Stories", "Community",
+              "Share the stories and memories that make cinema special."],
+            ["🎞️", "Filmmaker Features", "Interviews",
+              "Discover the creative people behind memorable films."]
+          ]
+        },
+        events: {
+          label: "Events",
+          description: "Find upcoming cinema events and limited-time activities.",
+          items: [
+            ["🎉", "Movie Festival", "Festival",
+              "Celebrate selected films with special screenings and activities."],
+            ["🎤", "Live Fan Meet", "Meet & Greet",
+              "Meet special guests and join live cinema discussions."],
+            ["🎁", "Ticket Giveaway", "Promotion",
+              "Take part in seasonal giveaways and prize activities."]
+          ]
+        },
+        horror: {
+          label: "Halls of Horror (Beware)",
+          description: "Enter terrifying experiences made for horror fans.",
+          items: [
+            ["👻", "Halls of Horror", "Horror Experience",
+              "Step into a frightening cinema environment after dark."],
+            ["🔪", "Slasher Night", "Late Screening",
+              "A late-night collection of terrifying classic films."],
+            ["🩸", "Beware the Seat", "Interactive Horror",
+              "Watch horror with surprise effects and a chilling atmosphere."]
+          ]
+        }
+      };
+
+      function closeDropdowns() {
+        trigger.setAttribute("aria-expanded", "false");
+        menu.hidden = true;
+        moreButton.setAttribute("aria-expanded", "false");
+        moreMenu.hidden = true;
+      }
+
+      trigger.addEventListener("click", event => {
+        event.stopPropagation();
+        const open = trigger.getAttribute("aria-expanded") !== "true";
+        trigger.setAttribute("aria-expanded", String(open));
+        menu.hidden = !open;
+        moreButton.setAttribute("aria-expanded", "false");
+        moreMenu.hidden = true;
+      });
+
+      function renderCategory(categoryKey) {
+        const category = categories[categoryKey];
+        title.textContent = category.label;
+        description.textContent = category.description;
+        trigger.firstChild.textContent = `${category.label} `;
+        grid.replaceChildren();
+
+        if (!category.items.length) {
+          const empty = document.createElement("div");
+          empty.className = "empty-events";
+          empty.innerHTML = "<p>No activities available yet.</p>";
+          grid.appendChild(empty);
+          return;
+        }
+
+        category.items.forEach(([icon, name, categoryName, text]) => {
+          const card = document.createElement("article");
+          card.className = "event-card";
+
+          card.innerHTML = `
+            <div class="event-banner" aria-hidden="true">
+              <div>
+                <span>${icon}</span>
+                <strong>${name}</strong>
+              </div>
+            </div>
+            <div class="event-content">
+              <h2>${name}</h2>
+              <p class="event-category">${categoryName}</p>
+              <p class="event-description">${text}</p>
+              <button class="event-button" type="button">Learn More</button>
+            </div>
+          `;
+
+          grid.appendChild(card);
+        });
+      }
+
+      options.forEach(option => {
+        option.addEventListener("click", () => {
+          options.forEach(item => item.classList.remove("active"));
+          option.classList.add("active");
+          renderCategory(option.dataset.category);
+          closeDropdowns();
+        });
+      });
+
+      document.addEventListener("click", event => {
+        if (!event.target.closest(".events-dropdown") &&
+            !event.target.closest(".nav-more")) {
+          closeDropdowns();
+        }
+      });
+
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+          closeDropdowns();
+          trigger.focus();
+        }
+      });
+
+      renderCategory("wrapped");
+    });
+  </script>
+</body>
+</html>

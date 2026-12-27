@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Promotion Details | RGC</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image" href="clapperboard.JPG" />
+  <link rel="stylesheet" href="promotions.css">
+  <script src="promotions.js" defer></script>
+</head>
+<body>
+  <header class="header promotion-header">
+    <a class="logo" href="home.html">RGC</a>
+
+    <button class="location" id="open-state-picker" type="button">
+      📍 All States/Areas
+    </button>
+
+    <nav class="nav" aria-label="Main navigation">
+      <a href="movies.html">Movies</a>
+      <a href="cinemas.html">Cinemas</a>
+      <a href="food-drinks.html">Food &amp; Drinks</a>
+      <a href="events-fun.html">Events &amp; Fun </a>
+      <a class="active" href="promotions.html">Promotions</a>
+      <div class="nav-more">
+  <button class="more-trigger" type="button"
+          aria-expanded="false" aria-controls="more-menu">
+    More <span aria-hidden="true">⌄</span>
+  </button>
+
+  <div class="more-menu" id="more-menu" hidden>
+    <a href="support.html">Support</a>
+    <a href="more.html">About Us</a>
+  </div>
+</div>
+    </nav>
+
+     <a class="signin" href="#" id="open-signin">♙ Sign in</a>
+  </header>
+
+ <main>
+  <section class="promo-hero">
+    <div class="promo-hero-copy">
+      <h1>Promotions &amp; Events</h1>
+      <p>Discover our latest promotions</p>
+    </div>
+    <img src="popcorn.PNG" alt="Limited-edition RGC popcorn bucket">
+  </section>
+
+  <section class="promotions">
+    <nav class="promo-tabs" aria-label="Promotion categories">
+      <button class="promo-tab active" data-filter="all" aria-pressed="true">Popular</button>
+      <button class="promo-tab" data-filter="toys" aria-pressed="false">Toys, Food &amp; Drinks</button>
+      <button class="promo-tab" data-filter="events" aria-pressed="false">Events</button>
+      <button class="promo-tab" data-filter="partner" aria-pressed="false">Partner Offers</button>
+      <button class="promo-tab" data-filter="year" aria-pressed="false">All-Year-Long</button>
+    </nav>
+
+    <div class="promotion-grid">
+      <article class="promotion-card" data-category="all">
+        <img src="iMAXdune.JPG" alt="Dune IMAX poster promotion">
+        <div class="promotion-copy"><strong>Dune IMAX Poster</strong><span>Bring home an exclusive poster.</span></div>
+      </article>
+      <article class="promotion-card" data-category="all">
+        <img src="MUGS.JPG" alt="Dune collectible mugs">
+        <div class="promotion-copy"><strong>Dune Collectible Mugs</strong><span>Limited-edition collectibles.</span></div>
+      </article>
+      <article class="promotion-card" data-category="all">
+        <img src="Duneposter.JPG" alt="Dune exclusive poster">
+        <div class="promotion-copy"><strong>Dune Exclusive Poster</strong><span>Own a piece of Dune.</span></div>
+      </article>
+      <article class="promotion-card" data-category="toys">
+        <img src="Doompopcorn1.JPG" alt="Dr Doom popcorn bucket">
+        <div class="promotion-copy"><strong>Dr Doom Popcorn Bucket</strong><span>Bring Doom home.</span></div>
+      </article>
+      <article class="promotion-card" data-category="events">
+        <img src="WRAPPED.JPG" alt="RGC 2026 Wrapped">
+        <div class="promotion-copy"><strong>Your RGC 2026 Wrapped Is Here!</strong><span>See your year at RGC.</span></div>
+      </article>
+      <article class="promotion-card" data-category="all">
+        <img src="join.JPG" alt="angrybirds">
+        <div class="promotion-copy"><strong>Join the Birds for a Weekend Bash!</strong><span>Join the Birds for a Weekend Bash!</span></div>
+      </article>
+      <article class="promotion-card" data-category="all">
+        <img src="FlockAndRoll.JPG" alt="Angrybird">
+        <div class="promotion-copy"><strong>Get Ready to Flock & Roll!</strong><span>From 31 December 2026, while stocks last</span></div>
+      </article>
+      <article class="promotion-card" data-category="all">
+        <img src="Stick.JPG" alt="Angrybird">
+        <div class="promotion-copy"><strong>Squawk-tastic Sticker Fun!</strong><span>From 31 December 2026, while stocks last</span></div>
+      </article>
+<article class="promotion-card" data-category="all">
+        <img src="Homeofheroes1.JPG" alt="Avengers">
+        <div class="promotion-copy"><strong>Avengers: Doomsday – Home of Heroes</strong><span>Unleash Your Hero Pride</span></div>
+      </article>
+<article class="promotion-card" data-category="all">
+        <img src="Homeofheroes2.JPG" alt="Avengers">
+        <div class="promotion-copy"><strong>Avengers: Doomsday Character Posters (Week 2)</strong><span>Which Character Will You Get?</span></div>
+      </article>
+<article class="promotion-card" data-category="all">
+        <img src="Homeofheroes3.JPG" alt="Avengers">
+        <div class="promotion-copy"><strong>Avengers: Doomsday Character Posters (Week 3)</strong><span>Which Character Will You Get?</span></div>
+      </article>
+<article class="promotion-card" data-category="all">
+        <img src="Homeofheroes4.JPG" alt="Avengers">
+        <div class="promotion-copy"><strong>Avengers: Doomsday Character Posters (Week 4)</strong><span>Mbaku & Night Crawler Character Poster</span></div>
+      </article>
+<article class="promotion-card" data-category="all">
+        <img src="Infinity.JPG" alt="Avengers">
+        <div class="promotion-copy"><strong>Avengers: Doomsday – Infinity Vision Payoff Poster</strong><span>Experience Doomsday in Infinity Vision</span></div>
+      </article>
+<article class="promotion-card" data-category="all">
+        <img src="Medallions.JPG" alt="Avengers">
+        <div class="promotion-copy"><strong>World Exclusive Medallions! 🟢👊</strong><span>Collect them All, Only at RGC</span></div>
+      </article>
+<article class="promotion-card" data-category="all">
+        <img src="Mask.JPG" alt="Avengers">
+        <div class="promotion-copy"><strong>Avengers: Doomsday – Doctor Doom Mask</strong><span>Go All Out for Doomsday</span></div>
+      </article>
+<article class="promotion-card" data-category="toys">
+        <img src="Montigo.JPG" alt="Avengers">
+        <div class="promotion-copy"><strong>Avengers: Doomsday Giftset with Montigo! 🟢👊</strong><span>Limited Edition, Exclusively at RGC</span></div>
+      </article>
+<article class="promotion-card" data-category="toys">
+        <img src="Keycaps.JPG" alt="Avengers">
+        <div class="promotion-copy"><strong>Keycaps, Assemble! 🟢👊</strong><span>Assemble Marvel Characters Right on Your Keyboard!</span></div>
+      </article>
+<article class="promotion-card" data-category="toys">
+        <img src="Blookies.JPG" alt="Avengers">
+        <div class="promotion-copy"><strong>Bring the Battle Home! 🟢👊</strong><span>Assemble and Collect All Characters Now at RGC!</span></div>
+      </article>
+<article class="promotion-card" data-category="events">
+        <img src="Gamenight.JPG" alt="Avengers">
+        <div class="promotion-copy"><strong>Assemble for an Epic Avengers: Doomsday Game Night</strong><span>The Wait Is Over. The Avengers Are Back.</span></div>
+      </article>
+<article class="promotion-card" data-category="toys">
+        <img src="Boardgames.JPG" alt="Avengers">
+        <div class="promotion-copy"><strong>Bring Home the Real Jumanji! 🐘🦒</strong><span>Get Yours at RGC!</span></div>
+      </article>
+<article class="promotion-card" data-category="toys">
+        <img src="Jumbo.JPG" alt="Avengers">
+        <div class="promotion-copy"><strong>Pick A Card and Take A Challenge! 🐘🦒</strong><span>Get Yours at RGC!</span></div>
+      </article>
+<article class="promotion-card" data-category="all">
+        <img src="Jumanjitattoo.JPG" alt="Avengers">
+        <div class="promotion-copy"><strong>GET WILD WITH JUMANJI! 🐘🐾</strong><span>Tattoo Sticker for the Little Adventurers</span></div>
+      </article>
+<article class="promotion-card" data-category="all,toys">
+        <img src="Cards.JPG" alt="Avengers">
+        <div class="promotion-copy"><strong>BRING HOME THE JUMANJI GANG! 🎲</strong><span>Watch The Players Move as You Tilt the Card!</span></div>
+      </article>
+<article class="promotion-card" data-category="all">
+        <img src="Animal.JPG" alt="Avengers">
+        <div class="promotion-copy"><strong>ROLL & GO! 🎲</strong><span>Roll the dice, complete the challenges and race to the finish! Be the first to win a cute mini animal booklet!</span></div>
+      </article>
+<article class="promotion-card" data-category="events">
+        <img src="BeTheFirst.JPG" alt="Avengers">
+        <div class="promotion-copy"><strong>Your Next Adventure Awaits! 🎲🌴</strong><span>Book Early & BE THE FIRST to Get Your Exclusive Rewards!</span></div>
+      </article>
+<article class="promotion-card" data-category="all">
+        <img src="BTS2.JPG" alt="Avengers">
+        <div class="promotion-copy"><strong>GET YOUR EXCLUSIVE BTS HAND FAN 💜</strong><span>21 November & 29 December 2026 , while stocks last.</span></div>
+      </article>
+<article class="promotion-card" data-category="events">
+        <img src="Reedem.JPG" alt="Avengers">
+        <div class="promotion-copy"><strong>Enjoy Your MovieClub Reward</strong><span>Redeem in one click</span></div>
+      </article>
+<article class="promotion-card" data-category="toys">
+        <img src="drink.JPG" alt="Avengers">
+        <div class="promotion-copy"><strong>Drink Like Never Before! 🟢👊</strong><span>Get Yours at RGC!</span></div>
+      </article>
+<article class="promotion-card" data-category="partner">
+        <img src="BSN.JPG" alt="Avengers">
+        <div class="promotion-copy"><strong>Movie Tickets for RM5 Only!</strong><span>When You Pay with BSN Visa Credit Cards</span></div>
+      </article>
+<article class="promotion-card" data-category="partner">
+        <img src="Takdir.JPG" alt="Avengers">
+        <div class="promotion-copy"><strong>Get 10% Off “Takdir Terakhir” Movie Ticket</strong><span>With Affin Credit or Debit Card</span></div>
+      </article>
+<article class="promotion-card" data-category="partner">
+        <img src="Free.JPG" alt="Avengers">
+        <div class="promotion-copy"><strong>A Little Treat From Maybank!</strong><span>From 14 September – 31 December 2026</span></div>
+      </article>
+<article class="promotion-card" data-category="partner">
+        <img src="MBSB.JPG" alt="Avengers">
+        <div class="promotion-copy"><strong>MBSB RM5 Off</strong><span>When You Pay With MBSB Debit Card-i</span></div>
+      </article>
+<article class="promotion-card" data-category="year">
+        <img src="RM10.JPG" alt="Avengers">
+        <div class="promotion-copy"><strong>Early Bird From RM10</strong><span>All-Year-Long</span></div>
+      </article>
+<article class="promotion-card" data-category="year">
+        <img src="RM13.JPG" alt="Avengers">
+        <div class="promotion-copy"><strong>Early Bird From RM10</strong><span>All-Year-Long</span></div>
+      </article>
+<article class="promotion-card" data-category="year">
+        <img src="RM10.JPG" alt="Avengers">
+        <div class="promotion-copy"><strong>Early Bird From RM10</strong><span>All-Year-Long</span></div>
+      </article>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="footer-main">
+    <nav class="footer-links" aria-label="Footer navigation">
+      <div>
+        <a href="movies.html">Movies</a>
+        <a href="food-drinks.html">Food &amp; Drinks</a>
+        <a href="cinemas.html">Cinemas</a>
+        <a href="events-fun.html">Events</a>
+      </div>
+      <div>
+        <a href="promotions.html">Promotions</a>
+        <a href="support.html">Support</a>
+        <a href="more.html">About Us</a>
+      </div>
+    </nav>
+
+    <div class="footer-connect">
+      <div>
+        <strong>Connect with us</strong>
+        <nav class="social-links" aria-label="Social media">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="X">𝕏</a>
+          <a href="#" aria-label="Instagram">◎</a>
+          <a href="#" aria-label="YouTube">▶</a>
+          <a href="#" aria-label="TikTok">♪</a>
+        </nav>
+      </div>
+</footer>
+
+<button class="footer-back-to-top" id="back-to-top" type="button" aria-label="Back to top">↑</button>
+<dialog class="signin-dialog" id="signin-dialog" aria-labelledby="signin-title">
+    <section class="signin-promo">
+      <div class="signin-logo">RGC</div>
+      <div class="signin-promo-copy">
+        <h2>IT’S SO EASY<br>TO SIGN UP</h2>
+        <p>Just enter your mobile no.<br>and email address!</p>
+      </div>
+    </section>
+
+    <section class="signin-panel">
+      <button class="signin-close" id="close-signin" type="button" aria-label="Close">×</button>
+      <form class="signin-form" id="signin-form">
+        <h2 id="signin-title">SIGN IN</h2>
+        <p class="signin-subtitle">Access your MovieClub benefits and rewards</p>
+
+        <div class="signin-tabs" role="tablist" aria-label="Sign-in method">
+          <button class="active" type="button" role="tab" aria-selected="true" data-method="email">
+            EMAIL ADDRESS
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-method="mobile">
+            MOBILE NO.
+          </button>
+        </div>
+
+        <label class="signin-field">
+          <span id="signin-field-label">Email address</span>
+          <input id="signin-identity" name="identity" type="email" autocomplete="email">
+        </label>
+
+        <button class="signin-submit" type="submit">SIGN IN</button>
+        <div class="signin-options">
+          <p class="signin-new-user">NEW USER? <a href="#">SIGN UP</a></p>
+          <button class="continue-guest" id="continue-guest" type="button">
+            CONTINUE AS GUEST
+          </button>
+        </div>
+      </form>
+    </section>
+  </dialog>
+
+  <dialog class="state-dialog" id="state-dialog" aria-labelledby="state-title">
+    <button class="state-close" id="close-state-picker" type="button" aria-label="Close">×</button>
+    <h2 id="state-title">SET YOUR PREFERRED<br>STATE/AREA</h2>
+    <p class="state-subtitle">Discover experiences in your vicinity</p>
+
+    <div class="state-options" role="radiogroup" aria-label="Choose a state or area">
+      <label class="state-option"><input type="radio" name="state" value="All States/Areas" checked><span>All States/Areas</span></label>
+      <label class="state-option"><input type="radio" name="state" value="Klang Valley"><span>Klang Valley</span></label>
+      <label class="state-option"><input type="radio" name="state" value="Johor"><span>Johor</span></label>
+      <label class="state-option"><input type="radio" name="state" value="Perak"><span>Perak</span></label>
+      <label class="state-option"><input type="radio" name="state" value="Pulau Pinang"><span>Pulau Pinang</span></label>
+      <label class="state-option"><input type="radio" name="state" value="Sabah"><span>Sabah</span></label>
+      <label class="state-option"><input type="radio" name="state" value="Sarawak"><span>Sarawak</span></label>
+      <label class="state-option"><input type="radio" name="state" value="Negeri Sembilan"><span>Negeri Sembilan</span></label>
+      <label class="state-option"><input type="radio" name="state" value="Terengganu"><span>Terengganu</span></label>
+    </div>
+
+    <label class="remember-state">
+      <input id="remember-state" type="checkbox">
+      <span>REMEMBER MY STATE/AREA</span>
+    </label>
+    <button class="state-confirm" id="confirm-state" type="button">Confirm</button>
+  </dialog>
+
+<script>
+  document.querySelector("#back-to-top").addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+</script>
+<script>
+  const tabs = [...document.querySelectorAll(".promo-tab")];
+  const cards = [...document.querySelectorAll(".promotion-card")];
+
+  tabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      const filter = tab.dataset.filter;
+
+      tabs.forEach(item => {
+        const selected = item === tab;
+        item.classList.toggle("active", selected);
+        item.setAttribute("aria-pressed", String(selected));
+      });
+
+      cards.forEach(card => {
+        card.hidden = filter !== "all" && card.dataset.category !== filter;
+      });
+    });
+  });
+</script>
+<script>
+    // State picker
+    const stateDialog = document.querySelector("#state-dialog");
+    const statePickerButton = document.querySelector("#open-state-picker");
+    const rememberState = document.querySelector("#remember-state");
+
+    const savedState = localStorage.getItem("preferredState");
+    if (savedState) {
+      const option = [...document.querySelectorAll('input[name="state"]')]
+        .find(item => item.value === savedState);
+
+      if (option) {
+        option.checked = true;
+        statePickerButton.textContent = `📍 ${savedState}`;
+        rememberState.checked = true;
+      }
+    }
+
+    statePickerButton.addEventListener("click", () => stateDialog.showModal());
+    document.querySelector("#close-state-picker").addEventListener("click", () => stateDialog.close());
+
+    document.querySelector("#confirm-state").addEventListener("click", () => {
+      const selected = document.querySelector('input[name="state"]:checked');
+      if (!selected) return;
+
+      statePickerButton.textContent = `📍 ${selected.value}`;
+
+      if (rememberState.checked) {
+        localStorage.setItem("preferredState", selected.value);
+      } else {
+        localStorage.removeItem("preferredState");
+      }
+
+      stateDialog.close();
+    });
+
+    // Sign-in dialog
+    const signinDialog = document.querySelector("#signin-dialog");
+    const signinIdentity = document.querySelector("#signin-identity");
+    const signinFieldLabel = document.querySelector("#signin-field-label");
+    const signinTabs = [...document.querySelectorAll(".signin-tabs button")];
+
+    document.querySelector("#open-signin").addEventListener("click", event => {
+      event.preventDefault();
+      signinDialog.showModal();
+      signinIdentity.focus();
+    });
+
+    if (new URLSearchParams(window.location.search).get("signin") === "1") {
+      signinDialog.showModal();
+    }
+
+    document.querySelector("#close-signin").addEventListener("click", () => signinDialog.close());
+    document.querySelector("#continue-guest").addEventListener("click", () => signinDialog.close());
+
+    signinTabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        signinTabs.forEach(item => {
+          item.classList.remove("active");
+          item.setAttribute("aria-selected", "false");
+        });
+
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+
+        const isMobile = tab.dataset.method === "mobile";
+        signinFieldLabel.textContent = isMobile ? "Mobile number" : "Email address";
+        signinIdentity.type = isMobile ? "tel" : "email";
+        signinIdentity.autocomplete = isMobile ? "tel" : "email";
+        signinIdentity.value = "";
+        signinIdentity.focus();
+      });
+    });
+</script>
+<script>
+  document.querySelectorAll(".more-trigger").forEach(button => {
+    const menu = document.getElementById(button.getAttribute("aria-controls"));
+
+    button.addEventListener("click", () => {
+      const isOpen = button.getAttribute("aria-expanded") === "true";
+      button.setAttribute("aria-expanded", String(!isOpen));
+      menu.hidden = isOpen;
+    });
+
+    document.addEventListener("click", event => {
+      if (!button.parentElement.contains(event.target)) {
+        button.setAttribute("aria-expanded", "false");
+        menu.hidden = true;
+      }
+    });
+
+    button.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        button.setAttribute("aria-expanded", "false");
+        menu.hidden = true;
+        button.focus();
+      }
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payment | RGC Cinemas</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #100c0c;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 5%;
+      background: #080808;
+    }
+
+    .logo {
+      color: #ed1c24;
+      font-size: 38px;
+      font-style: italic;
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    header a.back {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(760px, 92%);
+      margin: 45px auto;
+      padding: 35px;
+      border: 1px solid #444;
+      border-radius: 15px;
+      background: #1b1b1b;
+    }
+
+    h1 {
+      margin-top: 0;
+    }
+
+    .subtitle {
+      color: #bbb;
+      line-height: 1.6;
+    }
+
+    .mode-label {
+      display: inline-block;
+      margin: 10px 0;
+      padding: 8px 13px;
+      border-radius: 20px;
+      background: #382020;
+      color: #ff777d;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .summary {
+      margin: 25px 0;
+      padding: 22px;
+      border-radius: 10px;
+      background: #292929;
+    }
+
+    .summary h2 {
+      margin-top: 0;
+    }
+
+    .summary-row,
+    .receipt-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin: 13px 0;
+      color: #ccc;
+    }
+
+    .summary-row strong,
+    .receipt-line strong {
+      overflow-wrap: anywhere;
+      color: #fff;
+      text-align: right;
+    }
+
+    .food-summary-list {
+      padding-top: 5px;
+    }
+
+    .food-summary-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin: 10px 0;
+      color: #ccc;
+      font-size: 14px;
+    }
+
+    .food-summary-item strong {
+      color: #fff;
+      text-align: right;
+    }
+
+    .total {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid #555;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    label {
+      display: block;
+      margin: 18px 0 8px;
+      font-weight: bold;
+    }
+
+    select,
+    input {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid #555;
+      border-radius: 8px;
+      background: #292929;
+      color: #fff;
+      font-size: 16px;
+    }
+
+    .demo-notice {
+      margin-top: 15px;
+      padding: 13px;
+      border-left: 4px solid #e9b949;
+      border-radius: 5px;
+      background: #30291b;
+      color: #f5d88a;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .pay-button,
+    .print-button,
+    .home-button {
+      width: 100%;
+      margin-top: 22px;
+      padding: 16px;
+      border: 0;
+      border-radius: 8px;
+      background: #ed1c24;
+      color: #fff;
+      font-size: 17px;
+      font-weight: bold;
+    }
+
+    .pay-button:hover,
+    .print-button:hover,
+    .home-button:hover {
+      background: #c9161d;
+    }
+
+    .pay-button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .cancel-link {
+      display: block;
+      margin-top: 22px;
+      color: #ddd;
+      text-align: center;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .success-heading {
+      color: #49d17d;
+      font-size: 28px;
+      text-align: center;
+    }
+
+    .success-message {
+      color: #ccc;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .receipt {
+      margin-top: 25px;
+      padding: 25px;
+      border: 1px dashed #888;
+      border-radius: 12px;
+      background: #242424;
+    }
+
+    .receipt-logo {
+      color: #ed1c24;
+      font-size: 32px;
+      font-style: italic;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .receipt-title {
+      letter-spacing: 2px;
+      text-align: center;
+    }
+
+    .receipt-reference {
+      margin: 20px 0;
+      overflow-wrap: anywhere;
+      color: #49d17d;
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .receipt-line {
+      margin: 0;
+      padding: 12px 0;
+      border-bottom: 1px solid #444;
+    }
+
+    .receipt-food {
+      margin-top: 15px;
+      padding: 15px;
+      border-radius: 7px;
+      background: #303030;
+    }
+
+    .receipt-food h3 {
+      margin-top: 0;
+    }
+
+    .receipt-food-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 10px 0;
+      color: #ccc;
+      font-size: 14px;
+    }
+
+    .receipt-food-item strong {
+      color: #fff;
+      text-align: right;
+    }
+
+    .receipt-total {
+      margin-top: 20px;
+      font-size: 23px;
+      font-weight: bold;
+      text-align: right;
+    }
+
+    .ticket-code {
+      width: 180px;
+      height: 65px;
+      margin: 22px auto;
+      background: repeating-linear-gradient(
+        90deg,
+        #fff 0 3px,
+        transparent 3px 6px,
+        #fff 6px 8px,
+        transparent 8px 12px
+      );
+    }
+
+    .receipt-footer {
+      margin-top: 25px;
+      color: #aaa;
+      font-size: 13px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        margin: 25px auto;
+        padding: 22px 17px;
+      }
+
+      header {
+        padding: 17px 5%;
+      }
+
+      .summary-row,
+      .receipt-line {
+        font-size: 14px;
+      }
+
+      .total {
+        font-size: 19px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        color: #000;
+      }
+
+      header,
+      .payment-section,
+      .success-heading,
+      .success-message,
+      .print-button,
+      .home-button {
+        display: none !important;
+      }
+
+      .container {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: #fff;
+        color: #000;
+      }
+
+      .receipt {
+        border: 1px dashed #555;
+        background: #fff;
+      }
+
+      .receipt-line,
+      .receipt-line strong,
+      .receipt-total,
+      .receipt-title,
+      .receipt-food-item,
+      .receipt-food-item strong {
+        color: #000;
+      }
+
+      .receipt-food {
+        background: #eee;
+      }
+
+      .receipt-footer {
+        color: #444;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a class="logo" href="movies.html">RGC</a>
+    <a class="back" href="movies.html">Back to movies</a>
+  </header>
+
+  <main class="container">
+
+    <!-- PAYMENT SECTION -->
+    <section id="payment-section" class="payment-section">
+
+      <h1>Checkout</h1>
+
+      <p class="subtitle">
+        Review your order and select a payment method.
+        This is a demonstration checkout. No real payment will be made.
+      </p>
+
+      <div id="booking-mode" class="mode-label">
+        Booking
+      </div>
+
+      <div class="summary">
+
+        <h2>Booking Summary</h2>
+
+        <!-- Movie details: hidden for food-only orders -->
+        <div id="movie-details">
+
+          <div class="summary-row">
+            <span>Movie</span>
+            <strong id="movie-name">-</strong>
+          </div>
+
+          <div class="summary-row">
+            <span>Cinema</span>
+            <strong id="cinema-name">-</strong>
+          </div>
+
+          <div class="summary-row">
+            <span>Date</span>
+            <strong id="booking-date">-</strong>
+          </div>
+
+          <div class="summary-row">
+            <span>Showtime</span>
+            <strong id="booking-time">-</strong>
+          </div>
+
+          <div class="summary-row">
+            <span>Format</span>
+            <strong id="booking-format">-</strong>
+          </div>
+
+          <div class="summary-row">
+            <span>Seats</span>
+            <strong id="booking-seats">-</strong>
+          </div>
+
+          <div class="summary-row">
+            <span>Tickets</span>
+            <strong id="ticket-count">0</strong>
+          </div>
+
+          <div class="summary-row">
+            <span>Ticket Subtotal</span>
+            <strong id="ticket-subtotal">RM 0.00</strong>
+          </div>
+
+        </div>
+
+        <!-- Food-only customer details -->
+        <div id="food-customer-details" class="hidden">
+
+          <div class="summary-row">
+            <span>Customer</span>
+            <strong id="customer-name">-</strong>
+          </div>
+
+          <div class="summary-row">
+            <span>Contact Number</span>
+            <strong id="customer-phone">-</strong>
+          </div>
+
+          <div class="summary-row">
+            <span>Cinema</span>
+            <strong id="food-cinema-name">-</strong>
+          </div>
+
+          <div class="summary-row">
+            <span>Collection</span>
+            <strong>Counter Pickup</strong>
+          </div>
+
+        </div>
+
+        <h3>Food &amp; Drinks</h3>
+
+        <div class="food-summary-list" id="food-summary"></div>
+
+        <div class="summary-row">
+          <span>Food &amp; Drinks Subtotal</span>
+          <strong id="food-subtotal">RM 0.00</strong>
+        </div>
+
+        <div class="total">
+          <span>Grand Total</span>
+          <span id="booking-total">RM 0.00</span>
+        </div>
+
+      </div>
+
+      <label for="payment-method">Payment Method</label>
+
+      <select id="payment-method">
+        <option value="">Choose a payment method</option>
+        <option value="Credit / Debit Card">Credit / Debit Card (Demo)</option>
+        <option value="Online Banking">Online Banking (Demo)</option>
+        <option value="E-Wallet">E-Wallet (Demo)</option>
+      </select>
+
+      <div id="demo-number-section" class="hidden">
+
+        <label for="demo-number" id="demo-number-label">
+          Demo Number
+        </label>
+
+        <input
+          id="demo-number"
+          type="text"
+          placeholder="Enter any demo number"
+          autocomplete="off"
+          inputmode="numeric"
+        >
+
+        <div class="demo-notice">
+          DEMO ONLY: Enter any number to continue. Do not enter real card,
+          banking, or account details. This number is not saved or sent anywhere.
+        </div>
+
+      </div>
+
+      <div class="demo-notice">
+        This is a student project. No actual money will be transferred.
+      </div>
+
+      <button class="pay-button" id="confirm-payment" type="button">
+        Confirm Demo Payment
+      </button>
+
+      <a class="cancel-link" href="movies.html">
+        Return to movies
+      </a>
+
+    </section>
+
+
+    <!-- RECEIPT SECTION -->
+    <section id="receipt-section" class="hidden">
+
+      <h2 class="success-heading">✓ Payment Successful!</h2>
+
+      <p class="success-message">
+        Your demo order has been confirmed. Your receipt has been generated.
+      </p>
+
+      <div class="receipt">
+
+        <div class="receipt-logo">RGC</div>
+
+        <h2 class="receipt-title">BOOKING RECEIPT</h2>
+
+        <div class="receipt-reference" id="receipt-reference"></div>
+
+        <div class="receipt-line">
+          <span>Booking status</span>
+          <strong>Confirmed (Demo)</strong>
+        </div>
+
+        <div class="receipt-line">
+          <span>Booking type</span>
+          <strong id="receipt-booking-type">-</strong>
+        </div>
+
+        <div class="receipt-line">
+          <span>Customer</span>
+          <strong id="receipt-customer">-</strong>
+        </div>
+
+        <div class="receipt-line">
+          <span>Contact Number</span>
+          <strong id="receipt-phone">-</strong>
+        </div>
+
+        <div class="receipt-line">
+          <span>Cinema</span>
+          <strong id="receipt-cinema">-</strong>
+        </div>
+
+        <!-- Movie receipt details -->
+        <div id="receipt-movie-details">
+
+          <div class="receipt-line">
+            <span>Movie</span>
+            <strong id="receipt-movie">-</strong>
+          </div>
+
+          <div class="receipt-line">
+            <span>Date</span>
+            <strong id="receipt-date">-</strong>
+          </div>
+
+          <div class="receipt-line">
+            <span>Showtime</span>
+            <strong id="receipt-time">-</strong>
+          </div>
+
+          <div class="receipt-line">
+            <span>Format</span>
+            <strong id="receipt-format">-</strong>
+          </div>
+
+          <div class="receipt-line">
+            <span>Seats</span>
+            <strong id="receipt-seats">-</strong>
+          </div>
+
+          <div class="receipt-line">
+            <span>Ticket Subtotal</span>
+            <strong id="receipt-ticket-total">RM 0.00</strong>
+          </div>
+
+        </div>
+
+        <div class="receipt-food">
+
+          <h3>Food &amp; Drinks</h3>
+
+          <div id="receipt-food-items"></div>
+
+          <div class="receipt-line">
+            <span>Food Subtotal</span>
+            <strong id="receipt-food-total">RM 0.00</strong>
+          </div>
+
+        </div>
+
+        <div class="receipt-line">
+          <span>Collection Method</span>
+          <strong id="receipt-collection">Counter Pickup</strong>
+        </div>
+
+        <div class="receipt-line">
+          <span>Payment Method</span>
+          <strong id="receipt-method">-</strong>
+        </div>
+
+        <div class="receipt-total" id="receipt-total">
+          RM 0.00
+        </div>
+
+        <div class="ticket-code" aria-label="Decorative barcode"></div>
+
+        <div class="receipt-footer">
+          Thank you for choosing RGC Cinemas!<br>
+          Please present your receipt at the cinema counter to collect your order.<br>
+          <strong>DEMO RECEIPT — NOT A REAL PAYMENT</strong>
+        </div>
+
+      </div>
+
+      <button class="print-button" id="print-receipt" type="button">
+        Print / Save Receipt as PDF
+      </button>
+
+      <button class="home-button" id="back-to-movies" type="button">
+        Back to Movies
+      </button>
+
+    </section>
+
+  </main>
+
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      const paymentSection = document.querySelector("#payment-section");
+      const receiptSection = document.querySelector("#receipt-section");
+
+      const methodSelect = document.querySelector("#payment-method");
+      const numberSection = document.querySelector("#demo-number-section");
+      const numberInput = document.querySelector("#demo-number");
+      const numberLabel = document.querySelector("#demo-number-label");
+      const confirmButton = document.querySelector("#confirm-payment");
+
+      let movieBooking = null;
+      let foodOnlyOrder = null;
+
+      // ==========================================
+      // 1. READ SAVED BOOKINGS
+      // ==========================================
+
+      try {
+        const savedMovieBooking =
+          sessionStorage.getItem("rgcPendingBooking");
+
+        const savedFoodOrder =
+          sessionStorage.getItem("rgcPendingFoodOrder");
+
+        movieBooking = savedMovieBooking
+          ? JSON.parse(savedMovieBooking)
+          : null;
+
+        foodOnlyOrder = savedFoodOrder
+          ? JSON.parse(savedFoodOrder)
+          : null;
+
+      } catch (error) {
+        console.error("Could not read saved booking.", error);
+      }
+
+
+      // ==========================================
+      // 2. CHECK BOOKING TYPE
+      // ==========================================
+
+      const hasValidMovieBooking =
+        movieBooking &&
+        movieBooking.movie &&
+        movieBooking.date &&
+        movieBooking.showtime &&
+        Array.isArray(movieBooking.seats) &&
+        movieBooking.seats.length > 0;
+
+      const hasValidFoodOnlyOrder =
+        foodOnlyOrder &&
+        foodOnlyOrder.bookingType === "food-only" &&
+        foodOnlyOrder.cinema &&
+        Array.isArray(foodOnlyOrder.foodItems) &&
+        foodOnlyOrder.foodItems.length > 0;
+
+      let bookingMode = "";
+
+      if (hasValidMovieBooking) {
+        bookingMode = "movie";
+      } else if (hasValidFoodOnlyOrder) {
+        bookingMode = "food-only";
+      }
+
+
+      // ==========================================
+      // 3. NO VALID BOOKING
+      // ==========================================
+
+      function showBookingError(titleText, messageText) {
+
+        paymentSection.replaceChildren();
+
+        const title = document.createElement("h1");
+        title.textContent = titleText;
+
+        const message = document.createElement("p");
+        message.className = "subtitle";
+        message.textContent = messageText;
+
+        const link = document.createElement("a");
+        link.className = "cancel-link";
+        link.href = "food-drinks.html";
+        link.textContent = "Return to Food & Drinks";
+
+        paymentSection.append(title, message, link);
+      }
+
+      if (!bookingMode) {
+        showBookingError(
+          "No Booking Found",
+          "Please select a movie or choose food and drinks before proceeding to checkout."
+        );
+        return;
+      }
+
+
+      // ==========================================
+      // 4. COMMON FUNCTIONS
+      // ==========================================
+
+      function money(value) {
+        return `RM ${Number(value).toFixed(2)}`;
+      }
+
+      function formatDate(dateString) {
+
+        if (!dateString) {
+          return "-";
+        }
+
+        const date = new Date(`${dateString}T12:00:00`);
+
+        if (Number.isNaN(date.getTime())) {
+          return dateString;
+        }
+
+        return date.toLocaleDateString("en-MY", {
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        });
+      }
+
+      function getValidFoodItems(items) {
+
+        if (!Array.isArray(items)) {
+          return [];
+        }
+
+        return items.filter(item =>
+          item &&
+          typeof item.name === "string" &&
+          item.name.trim() !== "" &&
+          Number.isInteger(Number(item.quantity)) &&
+          Number(item.quantity) > 0 &&
+          Number.isFinite(Number(item.price)) &&
+          Number(item.price) >= 0
+        );
+      }
+
+      function calculateFoodTotal(items) {
+
+        return items.reduce((sum, item) => {
+          return sum +
+            Number(item.quantity) * Number(item.price);
+        }, 0);
+      }
+
+      function renderFoodItems(container, items) {
+
+        container.replaceChildren();
+
+        if (items.length === 0) {
+
+          const message = document.createElement("p");
+          message.className = "subtitle";
+          message.textContent = "No food or drinks selected.";
+
+          container.appendChild(message);
+          return;
+        }
+
+        items.forEach(item => {
+
+          const quantity = Number(item.quantity);
+          const price = Number(item.price);
+
+          const row = document.createElement("div");
+
+          row.className =
+            container.id === "receipt-food-items"
+              ? "receipt-food-item"
+              : "food-summary-item";
+
+          const name = document.createElement("span");
+          name.textContent = `${item.name} × ${quantity}`;
+
+          const subtotal = document.createElement("strong");
+          subtotal.textContent = money(quantity * price);
+
+          row.append(name, subtotal);
+          container.appendChild(row);
+
+        });
+      }
+
+
+      // ==========================================
+      // 5. PREPARE BOOKING INFORMATION
+      // ==========================================
+
+      let ticketTotal = 0;
+      let foodTotal = 0;
+      let grandTotal = 0;
+
+      let foodItems = [];
+      let cinemaName = "-";
+      let customerName = "-";
+      let customerPhone = "-";
+      let collectionMethod = "Counter Pickup";
+
+      if (bookingMode === "movie") {
+
+        ticketTotal = Number(movieBooking.total);
+
+        foodItems = getValidFoodItems(movieBooking.foodItems);
+
+        cinemaName = movieBooking.cinema || "-";
+
+        const customer = movieBooking.foodCustomer || {};
+
+        customerName = customer.name || "-";
+        customerPhone = customer.phone || "-";
+
+        collectionMethod =
+          movieBooking.collectionMethod || "Counter Pickup";
+
+      } else {
+
+        ticketTotal = 0;
+
+        foodItems = getValidFoodItems(foodOnlyOrder.foodItems);
+
+        cinemaName = foodOnlyOrder.cinema || "-";
+
+        const customer = foodOnlyOrder.foodCustomer || {};
+
+        customerName = customer.name || "-";
+        customerPhone = customer.phone || "-";
+
+        collectionMethod =
+          foodOnlyOrder.collectionMethod || "Counter Pickup";
+
+      }
+
+      foodTotal = calculateFoodTotal(foodItems);
+      grandTotal = ticketTotal + foodTotal;
+
+
+      // ==========================================
+      // 6. VALIDATE TOTALS
+      // ==========================================
+
+      if (
+        !Number.isFinite(ticketTotal) ||
+        ticketTotal < 0 ||
+        !Number.isFinite(foodTotal) ||
+        !Number.isFinite(grandTotal) ||
+        grandTotal <= 0
+      ) {
+
+        showBookingError(
+          "Booking Error",
+          "The booking total could not be verified. Please return to the previous page and try again."
+        );
+
+        return;
+      }
+
+      if (foodItems.length === 0) {
+
+        showBookingError(
+          "No Food Items Found",
+          "Your order does not contain any valid food or drinks. Please return and select your items again."
+        );
+
+        return;
+      }
+
+
+      // ==========================================
+      // 7. DISPLAY BOOKING SUMMARY
+      // ==========================================
+
+      const modeLabel = document.querySelector("#booking-mode");
+
+      const movieDetails = document.querySelector("#movie-details");
+      const foodCustomerDetails =
+        document.querySelector("#food-customer-details");
+
+      if (bookingMode === "movie") {
+
+        modeLabel.textContent = "MOVIE + FOOD BOOKING";
+
+        movieDetails.classList.remove("hidden");
+        foodCustomerDetails.classList.add("hidden");
+
+        document.querySelector("#movie-name").textContent =
+          movieBooking.movie;
+
+        document.querySelector("#cinema-name").textContent =
+          cinemaName;
+
+        document.querySelector("#booking-date").textContent =
+          formatDate(movieBooking.date);
+
+        document.querySelector("#booking-time").textContent =
+          movieBooking.showtime;
+
+        document.querySelector("#booking-format").textContent =
+          movieBooking.format || "-";
+
+        document.querySelector("#booking-seats").textContent =
+          movieBooking.seats.join(", ");
+
+        document.querySelector("#ticket-count").textContent =
+          movieBooking.seats.length;
+
+        document.querySelector("#ticket-subtotal").textContent =
+          money(ticketTotal);
+
+      } else {
+
+        modeLabel.textContent = "FOOD-ONLY ORDER";
+
+        movieDetails.classList.add("hidden");
+        foodCustomerDetails.classList.remove("hidden");
+
+        document.querySelector("#customer-name").textContent =
+          customerName;
+
+        document.querySelector("#customer-phone").textContent =
+          customerPhone;
+
+        document.querySelector("#food-cinema-name").textContent =
+          cinemaName;
+
+      }
+
+      document.querySelector("#food-subtotal").textContent =
+        money(foodTotal);
+
+      document.querySelector("#booking-total").textContent =
+        money(grandTotal);
+
+      renderFoodItems(
+        document.querySelector("#food-summary"),
+        foodItems
+      );
+
+
+      // ==========================================
+      // 8. PAYMENT METHOD
+      // ==========================================
+
+      methodSelect.addEventListener("change", () => {
+
+        numberInput.value = "";
+
+        if (!methodSelect.value) {
+          numberSection.classList.add("hidden");
+          return;
+        }
+
+        numberSection.classList.remove("hidden");
+
+        if (methodSelect.value === "Credit / Debit Card") {
+
+          numberLabel.textContent = "Demo Card Number";
+
+        } else if (methodSelect.value === "Online Banking") {
+
+          numberLabel.textContent = "Demo Banking Reference Number";
+
+        } else {
+
+          numberLabel.textContent = "Demo E-Wallet Reference Number";
+
+        }
+
+      });
+
+
+      // ==========================================
+      // 9. COMPLETE DEMO PAYMENT
+      // ==========================================
+
+      confirmButton.addEventListener("click", () => {
+
+        const method = methodSelect.value;
+        const demoNumber = numberInput.value.trim();
+
+        if (!method) {
+          window.alert("Please select a payment method.");
+          return;
+        }
+
+        if (!demoNumber) {
+          window.alert("Please enter any demo number.");
+          numberInput.focus();
+          return;
+        }
+
+        confirmButton.disabled = true;
+        confirmButton.textContent = "Processing Demo Payment...";
+
+        try {
+
+          // ======================================
+          // MOVIE BOOKING SEAT CHECK
+          // ======================================
+
+          if (bookingMode === "movie") {
+
+            const screeningKey =
+              "rgcBookedSeats:" +
+              JSON.stringify([
+                movieBooking.movie,
+                movieBooking.cinema,
+                movieBooking.date,
+                movieBooking.showtime,
+                movieBooking.format || ""
+              ]);
+
+            const savedSeats =
+              localStorage.getItem(screeningKey);
+
+            const existingSeats = savedSeats
+              ? JSON.parse(savedSeats)
+              : [];
+
+            if (!Array.isArray(existingSeats)) {
+              throw new Error("Saved seat data is invalid.");
+            }
+
+            const hasConflict = movieBooking.seats.some(seat =>
+              existingSeats.includes(seat)
+            );
+
+            if (hasConflict) {
+
+              window.alert(
+                "One or more seats have already been selected in this browser. Please choose different seats."
+              );
+
+              confirmButton.disabled = false;
+              confirmButton.textContent = "Confirm Demo Payment";
+
+              sessionStorage.removeItem("rgcPendingBooking");
+
+              window.location.replace("cinemas.html");
+              return;
+            }
+
+            const updatedSeats = [
+              ...new Set([
+                ...existingSeats,
+                ...movieBooking.seats
+              ])
+            ];
+
+            localStorage.setItem(
+              screeningKey,
+              JSON.stringify(updatedSeats)
+            );
+
+          }
+
+
+          // ======================================
+          // CREATE RECEIPT
+          // ======================================
+
+          const reference =
+            `RGC-DEMO-${Date.now().toString().slice(-8)}`;
+
+          const receipt = {
+
+            reference: reference,
+
+            bookingType:
+              bookingMode === "food-only"
+                ? "Food-Only Order"
+                : "Movie + Food Booking",
+
+            customerName: customerName,
+            customerPhone: customerPhone,
+
+            cinema: cinemaName,
+
+            movie:
+              bookingMode === "movie"
+                ? movieBooking.movie
+                : "-",
+
+            date:
+              bookingMode === "movie"
+                ? movieBooking.date
+                : "-",
+
+            showtime:
+              bookingMode === "movie"
+                ? movieBooking.showtime
+                : "-",
+
+            format:
+              bookingMode === "movie"
+                ? movieBooking.format || "-"
+                : "-",
+
+            seats:
+              bookingMode === "movie"
+                ? movieBooking.seats
+                : [],
+
+            ticketTotal: ticketTotal,
+
+            foodItems: foodItems.map(item => ({
+              name: item.name,
+              quantity: Number(item.quantity),
+              subtotal:
+                Number(item.quantity) * Number(item.price)
+            })),
+
+            foodTotal: foodTotal,
+
+            total: grandTotal,
+
+            paymentMethod: method,
+
+            collectionMethod: collectionMethod,
+
+            status: "Confirmed (Demo)",
+
+            createdAt: new Date().toISOString()
+
+          };
+
+
+          // The demo number is intentionally not stored.
+          sessionStorage.setItem(
+            "rgcDemoReceipt",
+            JSON.stringify(receipt)
+          );
+
+
+          // Clear the relevant pending booking.
+          if (bookingMode === "movie") {
+
+            sessionStorage.removeItem("rgcPendingBooking");
+
+          } else {
+
+            sessionStorage.removeItem("rgcPendingFoodOrder");
+
+          }
+
+
+          // ======================================
+          // DISPLAY RECEIPT INFORMATION
+          // ======================================
+
+          document.querySelector("#receipt-reference").textContent =
+            receipt.reference;
+
+          document.querySelector("#receipt-booking-type").textContent =
+            receipt.bookingType;
+
+          document.querySelector("#receipt-customer").textContent =
+            receipt.customerName;
+
+          document.querySelector("#receipt-phone").textContent =
+            receipt.customerPhone;
+
+          document.querySelector("#receipt-cinema").textContent =
+            receipt.cinema;
+
+          document.querySelector("#receipt-food-total").textContent =
+            money(receipt.foodTotal);
+
+          document.querySelector("#receipt-collection").textContent =
+            receipt.collectionMethod;
+
+          document.querySelector("#receipt-method").textContent =
+            receipt.paymentMethod;
+
+          document.querySelector("#receipt-total").textContent =
+            money(receipt.total);
+
+
+          // ======================================
+          // SHOW OR HIDE MOVIE RECEIPT DETAILS
+          // ======================================
+
+          const receiptMovieDetails =
+            document.querySelector("#receipt-movie-details");
+
+          if (bookingMode === "movie") {
+
+            receiptMovieDetails.classList.remove("hidden");
+
+            document.querySelector("#receipt-movie").textContent =
+              receipt.movie;
+
+            document.querySelector("#receipt-date").textContent =
+              formatDate(receipt.date);
+
+            document.querySelector("#receipt-time").textContent =
+              receipt.showtime;
+
+            document.querySelector("#receipt-format").textContent =
+              receipt.format;
+
+            document.querySelector("#receipt-seats").textContent =
+              receipt.seats.join(", ");
+
+            document.querySelector("#receipt-ticket-total").textContent =
+              money(receipt.ticketTotal);
+
+          } else {
+
+            receiptMovieDetails.classList.add("hidden");
+
+          }
+
+
+          // ======================================
+          // DISPLAY FOOD RECEIPT ITEMS
+          // ======================================
+
+          const receiptFoodContainer =
+            document.querySelector("#receipt-food-items");
+
+          receiptFoodContainer.replaceChildren();
+
+          receipt.foodItems.forEach(item => {
+
+            const row = document.createElement("div");
+            row.className = "receipt-food-item";
+
+            const name = document.createElement("span");
+            name.textContent =
+              `${item.name} × ${item.quantity}`;
+
+            const subtotal = document.createElement("strong");
+            subtotal.textContent =
+              money(item.subtotal);
+
+            row.append(name, subtotal);
+
+            receiptFoodContainer.appendChild(row);
+
+          });
+
+
+          // ======================================
+          // SHOW SUCCESS RECEIPT
+          // ======================================
+
+          paymentSection.classList.add("hidden");
+          receiptSection.classList.remove("hidden");
+
+          window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+          });
+
+        } catch (error) {
+
+          console.error(
+            "Could not complete the demo booking.",
+            error
+          );
+
+          window.alert(
+            "Could not complete the demo booking. Please try again."
+          );
+
+          confirmButton.disabled = false;
+          confirmButton.textContent = "Confirm Demo Payment";
+
+        }
+
+      });
+
+
+      // ==========================================
+      // 10. PRINT RECEIPT
+      // ==========================================
+
+      document.querySelector("#print-receipt")
+        .addEventListener("click", () => {
+
+          window.print();
+
+        });
+
+
+      // ==========================================
+      // 11. BACK TO MOVIES
+      // ==========================================
+
+      document.querySelector("#back-to-movies")
+        .addEventListener("click", () => {
+
+          window.location.href = "movies.html";
+
+        });
+
+    });
+  </script>
+
+</body>
+</html>

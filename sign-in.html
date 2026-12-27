@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign In | RGC Cinemas</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    :root {
+      color-scheme: dark;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #160407;
+      color: #fff;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .signin-layout {
+      display: grid;
+      min-height: 100vh;
+      grid-template-columns: 58% 42%;
+    }
+
+    .signup-promo {
+      display: grid;
+      min-height: 100vh;
+      place-content: center;
+      padding: 48px;
+      background: linear-gradient(145deg, #b80f1e, #ed1c24);
+      text-align: center;
+    }
+
+    .brand {
+      position: absolute;
+      top: 34px;
+      left: 5%;
+      color: #fff;
+      font-size: 34px;
+      font-style: italic;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .signup-promo h1 {
+      max-width: 700px;
+      margin: 0 auto 18px;
+      font-size: clamp(42px, 6vw, 94px);
+      line-height: .98;
+      text-transform: uppercase;
+    }
+
+    .signup-promo p {
+      max-width: 570px;
+      margin: 0 auto;
+      font-size: clamp(22px, 3vw, 42px);
+      line-height: 1.15;
+    }
+
+    .signin-panel {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 72px clamp(28px, 6vw, 100px);
+      background: linear-gradient(145deg, #160407, #2a050b);
+    }
+
+    .close-link {
+      position: absolute;
+      top: 26px;
+      right: 30px;
+      color: #fff;
+      font-size: 32px;
+      text-decoration: none;
+    }
+
+    .signin-content {
+      width: min(100%, 560px);
+    }
+
+    .signin-content h2 {
+      margin: 0 0 12px;
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 400;
+      text-transform: uppercase;
+    }
+
+    .intro {
+      margin: 0 0 48px;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    .auth-tabs {
+      display: flex;
+      gap: 34px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid #55383c;
+    }
+
+    .auth-tab {
+      padding: 0 0 12px;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: #aaa;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .auth-tab[aria-selected="true"] {
+      border-bottom-color: #ed1c24;
+      color: #fff;
+    }
+
+    .field {
+      margin-bottom: 22px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .field input {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 3px;
+      border: 0;
+      border-bottom: 1px solid #aaa;
+      border-radius: 0;
+      outline: none;
+      background: transparent;
+      color: #fff;
+      font: inherit;
+    }
+
+    .field input:focus {
+      border-bottom: 2px solid #ed1c24;
+    }
+
+    .field input::placeholder {
+      color: #a59093;
+    }
+
+    .auth-message {
+      min-height: 22px;
+      margin: 0 0 12px;
+      color: #ff9a9f;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .primary-button {
+      width: 100%;
+      min-height: 58px;
+      border: 1px solid #fff;
+      border-radius: 20px 20px 5px 20px;
+      background: #b81420;
+      color: #fff;
+      font: inherit;
+      cursor: pointer;
+      transition: background-color .2s ease, transform .2s ease;
+    }
+
+    .primary-button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: #ed1c24;
+    }
+
+    .primary-button:disabled {
+      opacity: .55;
+      cursor: wait;
+    }
+
+    .auth-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 40px;
+      font-size: 14px;
+    }
+
+    .text-button,
+    .guest-link {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #fff;
+      font: inherit;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .text-button {
+      margin-left: 8px;
+      color: #ff353d;
+    }
+
+    #recaptcha-container {
+      margin: 10px 0 18px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    :focus-visible {
+      outline: 2px solid #ff6a70;
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 760px) {
+      .signin-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .signup-promo {
+        display: none;
+      }
+
+      .signin-panel {
+        min-height: 100vh;
+        padding: 76px 24px 40px;
+      }
+
+      .brand {
+        position: static;
+        display: block;
+        margin-bottom: 42px;
+      }
+
+      .intro {
+        margin-bottom: 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="signin-layout">
+    <section class="signup-promo" aria-label="RGC Cinemas">
+      <a class="brand" href="home.html">RGC</a>
+      <div>
+        <h1>It's so easy to sign up</h1>
+        <p>Sign in to enjoy your cinema experience.</p>
+      </div>
+    </section>
+
+    <section class="signin-panel" aria-labelledby="signin-title">
+      <a class="close-link" href="home.html" aria-label="Close sign in">×</a>
+      <div class="signin-content">
+        <h2 id="signin-title">Sign In</h2>
+        <p class="intro">Access your RGC Cinemas account and rewards.</p>
+
+        <div class="auth-tabs" role="tablist" aria-label="Choose sign-in method">
+          <button class="auth-tab" id="email-tab" type="button" role="tab"
+            aria-selected="true" aria-controls="email-panel">Email address</button>
+          <button class="auth-tab" id="phone-tab" type="button" role="tab"
+            aria-selected="false" aria-controls="phone-panel">Mobile no.</button>
+        </div>
+
+        <section id="email-panel" role="tabpanel" aria-labelledby="email-tab">
+          <form id="email-form">
+            <div class="field">
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" autocomplete="email"
+                placeholder="name@example.com" required>
+            </div>
+            <div class="field">
+              <label for="password">Password</label>
+              <input id="password" name="password" type="password"
+                autocomplete="current-password" minlength="6" required>
+            </div>
+            <p class="auth-message" id="email-message" role="status" aria-live="polite"></p>
+            <button class="primary-button" id="email-submit" type="submit">Sign in</button>
+          </form>
+          <div class="auth-links">
+            <span id="signup-prompt">New user?
+              <button class="text-button" id="signup-toggle" type="button">Sign up</button>
+            </span>
+            <button class="text-button" id="reset-password" type="button">Forgot password?</button>
+          </div>
+        </section>
+
+        <section id="phone-panel" role="tabpanel" aria-labelledby="phone-tab" hidden>
+          <form id="phone-form">
+            <div class="field">
+              <label for="phone">Mobile number</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel"
+                placeholder="+60123456789" required>
+            </div>
+            <div id="recaptcha-container"></div>
+            <button class="primary-button" id="send-code" type="button">Send verification code</button>
+            <div class="field" id="code-field" hidden>
+              <label for="verification-code">SMS verification code</label>
+              <input id="verification-code" name="verification-code"
+                inputmode="numeric" autocomplete="one-time-code">
+            </div>
+            <p class="auth-message" id="phone-message" role="status" aria-live="polite"></p>
+            <button class="primary-button" id="verify-code" type="button" hidden>Verify and sign in</button>
+          </form>
+        </section>
+
+        <div class="auth-links">
+          <span></span>
+          <a class="guest-link" href="home.html">Continue as guest</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      sendPasswordResetEmail,
+      RecaptchaVerifier,
+      signInWithPhoneNumber
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+    // Replace these values with the Firebase web app configuration.
+    const firebaseConfig = {
+  apiKey: "AIzaSyD-WhcT_n6YcLlmsKNnc_fjaRu9ofq6-x4",
+  authDomain: "rgc-cinema.firebaseapp.com",
+  projectId: "rgc-cinema",
+  appId: "1:430966658063:web:e7a6ab5bfaba7d09f4ff7a"
+};
+
+    const emailTab = document.querySelector("#email-tab");
+    const phoneTab = document.querySelector("#phone-tab");
+    const emailPanel = document.querySelector("#email-panel");
+    const phonePanel = document.querySelector("#phone-panel");
+    const emailForm = document.querySelector("#email-form");
+    const emailMessage = document.querySelector("#email-message");
+    const phoneMessage = document.querySelector("#phone-message");
+    const emailSubmit = document.querySelector("#email-submit");
+    const signupToggle = document.querySelector("#signup-toggle");
+    const signupPrompt = document.querySelector("#signup-prompt");
+    const passwordInput = document.querySelector("#password");
+    const phoneInput = document.querySelector("#phone");
+    const verificationInput = document.querySelector("#verification-code");
+    const sendCodeButton = document.querySelector("#send-code");
+    const verifyCodeButton = document.querySelector("#verify-code");
+    const codeField = document.querySelector("#code-field");
+    const resetButton = document.querySelector("#reset-password");
+
+    let isSignUp = false;
+    let confirmation = null;
+    let recaptcha = null;
+    let auth = null;
+
+    const configured = Object.values(firebaseConfig).every(value =>
+      value && !value.startsWith("YOUR_")
+    );
+
+    function showMessage(element, message, isError = true) {
+      element.textContent = message;
+      element.style.color = isError ? "#ff9a9f" : "#7be0a4";
+    }
+
+    function friendlyError(error) {
+      const messages = {
+        "auth/invalid-email": "Enter a valid email address.",
+        "auth/invalid-credential": "The email or password is incorrect.",
+        "auth/user-not-found": "No account was found for that email.",
+        "auth/wrong-password": "The email or password is incorrect.",
+        "auth/email-already-in-use": "An account already uses that email. Try signing in.",
+        "auth/weak-password": "Use a password with at least 6 characters.",
+        "auth/too-many-requests": "Too many attempts. Wait a little and try again.",
+        "auth/invalid-phone-number": "Enter the phone number with country code, such as +60123456789.",
+        "auth/invalid-verification-code": "That SMS code is incorrect. Check it and try again.",
+        "auth/code-expired": "That SMS code expired. Request a new one."
+      };
+      return messages[error.code] || "Sign-in failed. Check your connection and try again.";
+    }
+
+    function setTab(method) {
+      const emailActive = method === "email";
+      emailTab.setAttribute("aria-selected", String(emailActive));
+      phoneTab.setAttribute("aria-selected", String(!emailActive));
+      emailPanel.hidden = !emailActive;
+      phonePanel.hidden = emailActive;
+      if (!emailActive) initializeRecaptcha();
+    }
+
+    emailTab.addEventListener("click", () => setTab("email"));
+    phoneTab.addEventListener("click", () => setTab("phone"));
+
+    signupToggle.addEventListener("click", () => {
+      isSignUp = !isSignUp;
+      emailSubmit.textContent = isSignUp ? "Create account" : "Sign in";
+      passwordInput.autocomplete = isSignUp ? "new-password" : "current-password";
+      signupPrompt.firstChild.textContent = isSignUp ? "Already registered?" : "New user?";
+      signupToggle.textContent = isSignUp ? "Sign in" : "Sign up";
+      showMessage(emailMessage, "");
+    });
+
+    if (!configured) {
+      showMessage(emailMessage, "Add your Firebase web app config in this file to enable sign-in.");
+      emailSubmit.disabled = true;
+      sendCodeButton.disabled = true;
+      resetButton.disabled = true;
+    } else {
+      auth = getAuth(initializeApp(firebaseConfig));
+    }
+
+    emailForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!auth) return;
+
+      emailSubmit.disabled = true;
+      showMessage(emailMessage, "");
+
+      try {
+        const email = document.querySelector("#email").value.trim();
+        const password = passwordInput.value;
+        if (isSignUp) {
+          await createUserWithEmailAndPassword(auth, email, password);
+        } else {
+          await signInWithEmailAndPassword(auth, email, password);
+        }
+        location.assign("home.html");
+      } catch (error) {
+        showMessage(emailMessage, friendlyError(error));
+        emailSubmit.disabled = false;
+      }
+    });
+
+    resetButton.addEventListener("click", async () => {
+      if (!auth) return;
+      const email = document.querySelector("#email").value.trim();
+      if (!email) {
+        showMessage(emailMessage, "Enter your email address first.");
+        document.querySelector("#email").focus();
+        return;
+      }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showMessage(emailMessage, "Password reset instructions were sent to your email.", false);
+      } catch (error) {
+        showMessage(emailMessage, friendlyError(error));
+      }
+    });
+
+    function initializeRecaptcha() {
+      if (!auth || recaptcha) return;
+      recaptcha = new RecaptchaVerifier(auth, "recaptcha-container", {
+        size: "invisible"
+      });
+    }
+
+    sendCodeButton.addEventListener("click", async () => {
+      if (!auth) return;
+      const phone = phoneInput.value.trim();
+      if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
+        showMessage(phoneMessage, "Enter your number in international format, for example +60123456789.");
+        phoneInput.focus();
+        return;
+      }
+
+      sendCodeButton.disabled = true;
+      showMessage(phoneMessage, "");
+      try {
+        initializeRecaptcha();
+        confirmation = await signInWithPhoneNumber(auth, phone, recaptcha);
+        codeField.hidden = false;
+        verifyCodeButton.hidden = false;
+        showMessage(phoneMessage, "Verification code sent by SMS.", false);
+      } catch (error) {
+        if (recaptcha) {
+          recaptcha.clear();
+          recaptcha = null;
+        }
+        showMessage(phoneMessage, friendlyError(error));
+      } finally {
+        sendCodeButton.disabled = false;
+      }
+    });
+
+    verifyCodeButton.addEventListener("click", async () => {
+      if (!confirmation) return;
+      verifyCodeButton.disabled = true;
+      try {
+        await confirmation.confirm(verificationInput.value.trim());
+        location.assign("home.html");
+      } catch (error) {
+        showMessage(phoneMessage, friendlyError(error));
+        verifyCodeButton.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
