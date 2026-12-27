@@ -1750,14 +1750,12 @@ select {
   font-weight: 800;
 }
 
-.social-links,
 .app-links {
   display: flex;
   align-items: center;
   gap: 22px;
 }
 
-.social-links a,
 .app-links a {
   display: grid;
   width: 28px;
@@ -2252,26 +2250,12 @@ select {
   color: #ed2024;
 }
 
-.footer-connect {
-  display: flex;
-  align-items: flex-start;
-  gap: 48px;
-}
-
-.footer-connect strong {
-  display: block;
-  margin-bottom: 18px;
-  font-size: 14px;
-}
-
-.social-links,
 .app-links {
   display: flex;
   align-items: center;
   gap: 18px;
 }
 
-.social-links a,
 .app-links a {
   color: #fff;
   font-size: 24px;
@@ -2336,8 +2320,7 @@ select {
   cursor: pointer;
 }
 @media (max-width: 800px) {
-  .footer-main,
-  .footer-connect {
+  .footer-main {
     flex-direction: column;
   }
 
