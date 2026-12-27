@@ -265,16 +265,18 @@
 
     dialog {
       position: fixed;
-      inset: 0;
+      left: 50%;
+      top: 50%;
       width: min(650px, 94%);
       max-height: 90vh;
-      margin: auto;
+      margin: 0;
       padding: 24px;
       overflow: auto;
       border: 1px solid #555;
       border-radius: 12px;
       background: #1b1b1b;
       color: #fff;
+      transform: translate(-50%, -50%);
     }
 
     dialog::backdrop {
