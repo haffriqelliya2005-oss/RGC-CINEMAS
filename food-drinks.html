@@ -473,7 +473,7 @@
           Continue to Payment
         </button>
         <button class="food-skip" id="skip-food" type="button">
-          Skip Food &amp; Drinks
+          Skip and continue movie booking
         </button>
       </div>
     </section>
@@ -756,11 +756,17 @@
       skipButton.addEventListener("click", () => {
         if (bookingMode !== "movie-with-food") return;
 
-        products.forEach(product => {
-          quantities[product.id] = 0;
-        });
+        booking.foodItems = [];
+        booking.foodTotal = 0;
+        booking.bookingType = "movie-only";
 
-        saveFoodOrder();
+        try {
+          sessionStorage.setItem("rgcPendingBooking", JSON.stringify(booking));
+          location.assign("payment.html");
+        } catch (error) {
+          console.error("Could not save the movie booking.", error);
+          alert("Could not continue to movie payment. Please try again.");
+        }
       });
 
       const moreButton = document.querySelector("#more-button");
