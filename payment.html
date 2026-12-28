@@ -459,14 +459,14 @@
 
         </div>
 
-        <h3>Food &amp; Drinks</h3>
-
-        <div class="food-summary-list" id="food-summary"></div>
-
-        <div class="summary-row">
-          <span>Food &amp; Drinks Subtotal</span>
-          <strong id="food-subtotal">RM 0.00</strong>
-        </div>
+        <section id="food-summary-section">
+          <h3>Food &amp; Drinks</h3>
+          <div class="food-summary-list" id="food-summary"></div>
+          <div class="summary-row">
+            <span>Food &amp; Drinks Subtotal</span>
+            <strong id="food-subtotal">RM 0.00</strong>
+          </div>
+        </section>
 
         <div class="total">
           <span>Grand Total</span>
@@ -597,7 +597,7 @@
 
         </div>
 
-        <div class="receipt-food">
+        <div class="receipt-food" id="receipt-food-section">
 
           <h3>Food &amp; Drinks</h3>
 
@@ -910,7 +910,7 @@
         return;
       }
 
-      if (foodItems.length === 0) {
+      if (bookingMode === "food-only" && foodItems.length === 0) {
 
         showBookingError(
           "No Food Items Found",
@@ -933,7 +933,7 @@
 
       if (bookingMode === "movie") {
 
-        modeLabel.textContent = "MOVIE + FOOD BOOKING";
+        modeLabel.textContent = "MOVIE BOOKING";
 
         movieDetails.classList.remove("hidden");
         foodCustomerDetails.classList.add("hidden");
@@ -990,6 +990,11 @@
         document.querySelector("#food-summary"),
         foodItems
       );
+
+      if (bookingMode === "movie" && foodItems.length === 0) {
+        document.querySelector("#food-summary-section").classList.add("hidden");
+        document.querySelector("#receipt-food-section").classList.add("hidden");
+      }
 
 
       // ==========================================
@@ -1124,7 +1129,9 @@
             bookingType:
               bookingMode === "food-only"
                 ? "Food-Only Order"
-                : "Movie + Food Booking",
+                : foodItems.length
+                  ? "Movie + Food Booking"
+                  : "Movie Booking",
 
             customerName: customerName,
             customerPhone: customerPhone,

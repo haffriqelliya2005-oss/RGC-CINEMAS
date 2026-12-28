@@ -1025,7 +1025,13 @@
       }
 
       function screeningStorageKey() {
-        return `rgcDemoSeats:${JSON.stringify(currentScreening)}`;
+        return `rgcBookedSeats:${JSON.stringify([
+          currentScreening.movie,
+          currentScreening.cinema,
+          currentScreening.date,
+          currentScreening.time,
+          currentScreening.format || ""
+        ])}`;
       }
 
       function renderSeats() {
@@ -1126,20 +1132,16 @@
         if (!currentScreening || selectedSeats.size === 0) return;
 
         try {
-          const key = screeningStorageKey();
-          const booked = JSON.parse(localStorage.getItem(key) || "[]");
-          const updated = [...new Set([...booked, ...selectedSeats])];
-          localStorage.setItem(key, JSON.stringify(updated));
-
           sessionStorage.setItem("rgcPendingBooking", JSON.stringify({
             ...currentScreening,
+            showtime: currentScreening.time,
             seats: [...selectedSeats],
             total: selectedSeats.size * 20,
             foodItems: [],
             foodTotal: 0
           }));
 
-          location.assign("food-drinks.html");
+          location.assign("payment.html");
         } catch (error) {
           console.error("Could not save demo seat selection.", error);
           alert("Could not save the seat selection. Please try again.");
